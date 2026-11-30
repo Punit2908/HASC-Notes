@@ -1,0 +1,12 @@
+
+.sumit{
+  height: 200px;
+  max-width: 100px;
+  overflow-y: scroll;
+  background-color: grey;
+  opacity: 0.9;
+  /* margin-left: 20px; */
+  /* margin: 20px 30px; */
+  /* padding: 10px 20px ; */
+  /* display: inline-block; */
+}

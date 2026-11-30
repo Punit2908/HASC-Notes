@@ -1,17 +1,19 @@
-let result = document.getElementById("result");
-function calculate() {
-  let p = parseInt(document.querySelector("#principal").value);
-  let r = parseInt(document.querySelector("#rate").value);
-  let t = parseInt(document.querySelector("#years").value);
-  let i = (p * r * t) / 100;
+let result = document.querySelector("#result");
+function calculateInterest() {
+  let p = Number(document.querySelector("#principal").value);
+  let r = Number(document.querySelector("#rate").value);
+  let t = Number(document.querySelector("#time").value);
 
-  result.innerText = `Your interest on given amount is ${i} and your total amount will be ${i + p}`;
+  let si = p*r*t/100;
+  if(p && r && t){
+    result.innerHTML = `<h2>Your total interest is ${si} and total amount is ${p+si}</h2>`
+  }else{
+    alert("Fill all the fields");
+  }
 }
 
-let form = document.querySelector("form")
-let btn = document.querySelector("button")
-btn.addEventListener("click", event=>{
-  event.preventDefault()
-  calculate()
-  form.reset()
+let button = document.querySelector("button");
+button.addEventListener("click", (e)=>{
+  e.preventDefault();
+  calculateInterest();
 })
