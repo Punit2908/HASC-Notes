@@ -1,5 +1,5 @@
 
-.sumit{
+/* .sumit{
   height: 200px;
   max-width: 100px;
   overflow-y: scroll;
@@ -9,4 +9,40 @@
   /* margin: 20px 30px; */
   /* padding: 10px 20px ; */
   /* display: inline-block; */
+/* } */
+
+
+body{
+  /* background: url("./image.png") no-repeat center/cover; */
+  /* height: 50vh; */
+  /* width: 50vw; */
+  background-color: black;
+  color: white;
+  min-height: 100vh;
+}
+
+div{
+  background-color: grey;
+  border: 2px solid white;
+  /* border-top: 3px solid white; */
+  /* border-bottom: 3px solid white; */
+  /* border-left: 3px solid white; */
+  /* border-right: 3px solid white; */
+  border-radius: 20px;
+  padding: 10px;
+  transition: all 0.3s linear;
+}
+div:hover{
+  /* background-color: thistle;
+  color: black;
+  height: 300px;
+  width: 300px; */
+  box-shadow: 4px 4px 10px purple;
+  /* transform: translate(-10px,-10px); */
+  /* transform: rotate(-90deg); */
+  /* transform: scale(0.4); */
+  /* transform: skew(-40deg); */
+  /* transform: skewY(20deg); */
+  /* transform: matrix(); */
+  transform: translate(10px , 10px) skew(30deg) scale(1.1);
 }
