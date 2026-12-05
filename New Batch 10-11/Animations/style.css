@@ -1,0 +1,70 @@
+body{
+  background-color: black;
+  color: white;
+}
+
+div{
+  height: 100px;
+  width: 100px;
+  border-radius: 5px;
+  background-color: blue;
+  animation: jump 3s linear infinite;
+}
+
+p{
+  height: 100px;
+  width: 100px;
+  border-radius: 5px;
+  background-color: blue;
+  animation: move 3s linear infinite;
+}
+
+div:hover{
+  animation-play-state: paused;
+}
+
+@keyframes move{
+  0%{
+    background-color: blue;
+    transform: translate(0px,0px);
+  }
+  25%{
+    background-color: red;
+    transform: translate(100px,0px) rotate(30deg);
+  }
+  50%{
+    background-color: green;
+    transform: translate(100px,100px) rotate(60deg);
+  }
+  75%{
+    background-color: yellow;
+    transform: translate(0px,100px) rotate(90deg);
+  }
+  100%{
+    background-color: blue;
+    transform: translate(0px,0px) rotate(0deg);
+  }
+}
+
+@keyframes jump{
+  0%{
+    background-color: blue;
+    transform: translate(0px,0px);
+  }
+  25%{
+    background-color: red;
+    transform: translate(100px,0px) rotate(30deg);
+  }
+  50%{
+    background-color: green;
+    transform: translate(100px,100px) rotate(60deg);
+  }
+  75%{
+    background-color: yellow;
+    transform: translate(0px,100px) rotate(90deg);
+  }
+  100%{
+    background-color: blue;
+    transform: translate(0px,0px) rotate(0deg);
+  }
+}
