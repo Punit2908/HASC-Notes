@@ -1,73 +1,56 @@
+import express from "express";
 import fs from "fs";
-import http from "http";
-import url from "url";
-import express from "express"
-const app = express()
-// console.log("A")
-// fs.writeFile("log.txt","Hello I am new Batman", (err)=>{
-//   if(err){
-//     console.log(err)
-//   }
-//   console.log("Old Batman")
-// });
+import activityLogger from "./Middleware/activityLogger.js";
+const app = express();
 
-// console.log("B")
+app.use(express.json());
+// app.use(activityLogger);
 
-// fs.appendFile("log.txt", "\nI am teaching Backend", (err)=>{
-//   if(err){
-//     console.log(err)
-//   }
-//   console.log("Old Batman")
-// })
+//Methods - GET, POST, PUT, PATCH, DELETE
 
-// fs.readFile("log.txt", "utf8", (data,err)=>{
-//   if(err){
-//     console.log(err)
-//   }
-//   console.log(data)
-// })
+const students = [
+  {
+    id: 1,
+    name: "John",
+    age: 20,
+  },
+  {
+    id: 2,
+    name: "Jane",
+    age: 21,
+  },
+  {
+    id: 3,
+    name: "Jack",
+    age: 22,
+  },
+];
 
-// console.log(process)
-const handler = () =>{
-  const log = `${new Date().toLocaleString()} ${req.url}\n`;
-  if (req.url === "/favicon.ico") {
-    res.end();
-    return;
-  }
-  fs.appendFile("log.txt", log, (err) => {
-    console.log("Log Created");
+const nextid = 4;
+
+app.get("/", (req, res) => {
+  res.status(200).json({
+    message: "Hello Everyone",
   });
-  const myUrl = url.parse(req.url, true);
-  console.log(myUrl);
-  // if(req.url === "/"){
-  //   res.end("Home Page")
-  // }else if(req.url === "/about"){
-  //   res.end("About Page")
-  // }else{
-  //   res.end("Error Page")
-  // }
-  // console.log(req.url)
-  let id = myUrl.query.id;
-  // console.log();
-  switch (req.url) {
-    case "/":
-      res.end("Home Page");
-      break;
-    case `/about?id=${id}`:
-      res.end(`<h1>${id}</h1>`);
-      break;
-    // case `user`
-    default:
-      res.end("Error Page");
+});
+
+app.get("/student", (req, res) => {
+  res.status(200).json(students);
+});
+
+app.get("/student/:num/name/:name", (req, res) => {
+  const { num, name } = req.params;
+  const student = students.find(
+    (el) => el.id === Number(num) && el.name === name,
+  );
+  console.log(name,num)
+  console.log(student);
+  if (!student) {
+    res.status(400).send("No student found");
   }
-}
-const server = http.createServer((req, res) => {
-  // app
+  res.status(200).send({ ...student });
 });
 
-server.listen(3000, () => {
-  console.log("Serevr has started");
+app.listen(3000, () => {
+  console.log("Server is running on port 3000");
 });
-
-// const myUrl = new URL("https://www.google.com")
-// console.log(URL.parse(myUrl))
