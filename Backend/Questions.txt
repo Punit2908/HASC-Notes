@@ -1,0 +1,48 @@
+Challenge 1: Search, filter and pagination
+Problem: Create an endpoint:
+
+GET /students?city=Kaithal&minAge=18&page=1&limit=5
+
+Requirements:
+1. Filter students by city.
+2. Filter students by minimum age.
+3. Search students by name using search.
+4. Implement pagination.
+5. Return total records and total pages.
+6. Handle invalid page and limit values.
+
+solution: 
+app.get("/student",(req,res)=>{
+  const{city,minAge,page,limit} = req.query;
+  const filteredStudents = students.filter((student) => student.city === city && student.age >= minAge);
+  const startIndex = (page - 1) * limit;
+  const endIndex = startIndex + limit;
+  const paginatedStudents = filteredStudents.slice(startIndex, endIndex);
+  res.json(paginatedStudents);
+})
+----------------------------------------------------------------------------------------------
+Challenge 2: Prevent mass assignment
+Suppose someone sends this request:
+{
+    "name": "Rahul",
+    "age": 22,
+    "role": "admin",
+    "isVerified": true
+}
+
+
+Your application should never allow users to update sensitive fields simply
+because they included them in req.body.
+
+Solution: 
+const allowedFields = ["name", "age"];
+
+const updates = {};
+
+for (const field of allowedFields) {
+    if (req.body[field] !== undefined) {
+        updates[field] = req.body[field];
+    }
+}
+
+Object.assign(user, updates);

@@ -30,3 +30,34 @@
 1st: Major change || breaking change  
 2nd: recommended updates
 3rd: minor changes
+
+
+POST /api/users/25?include=profile HTTP/1.1
+Host: localhost:3000
+Content-Type: application/json
+Authorization: Bearer example-token
+Accept: application/json
+
+{
+    "name": "Punit",
+    "age": 22
+}
+
+In Express, we access these parts using different properties.
+Request information	Express property
+Route parameters	req.params
+Query parameters	req.query
+Request body	    req.body
+Headers	          req.headers
+HTTP method	      req.method
+URL	              req.url
+Original URL	    req.originalUrl
+IP address	      req.ip
+
+
+Other body parsing middleware
+Middleware	          Purpose
+express.json()	      JSON payloads
+express.urlencoded()	HTML form submissions
+express.raw()	        Raw request body as a Buffer
+express.text()	      Plain text payloads
