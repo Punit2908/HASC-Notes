@@ -84,7 +84,49 @@ app.delete("/students/:id", (req, res) => {
   students = students.filter((el) => el.id != id);
   res.status(200).json({
     message: "Data deleted successfully",
-    students
+    students,
+  });
+});
+
+//Put and patch
+app.put("/students/:id",(req,res)=>{
+  const id = Number(req.params.id);
+  let {name,city,age} = req.body;
+  if(!name){
+    name = "unknown"
+  }
+  if(!city){
+    city = "unknown"
+  }
+  if(!age){
+    age = NaN
+  }
+  const student = students.findIndex(el=> el.id == id);
+  if(student == -1){
+    return res.status(404).json({
+      message: "No record found",
+    });
+  }
+  students[student] = { id, name, city, age };
+  res.status(200).json({
+    message: "Data updated successfully",
+    students,
+  });
+});
+
+app.patch("/students/:id",(req,res)=>{
+  const id = Number(req.params.id);
+
+  const student = students.find(el=> el.id == id);
+  if(!student){
+    return res.status(404).json({
+      message: "No record found",
+    });
+  }
+  Object.assign(student, req.body);
+  res.status(200).json({
+    message: "Data updated successfully",
+    students,
   });
 });
 
