@@ -46,3 +46,97 @@ for (const field of allowedFields) {
 }
 
 Object.assign(user, updates);
+---------------------------------------------------------------------
+_____________________________________________________________________
+Day 3:
+# Challenge A: Create a secure redirect API
+Create:
+GET /redirect?url=https://example.com
+
+
+Requirements:
+1. Accept a destination URL.
+2. Allow only HTTPS.
+3. Allow only example.com and www.example.com.
+4. Reject malicious destinations.
+5. Return a proper error for invalid URLs.
+Solution
+
+const allowedHosts = new Set([
+    "example.com",
+    "www.example.com"
+]);
+
+app.get("/redirect", (req, res) => {
+    const destination = req.query.url;
+
+    if (typeof destination !== "string") {
+        return res.status(400).json({
+            message: "URL is required"
+        });
+    }
+
+    let parsedURL;
+
+    try {
+        parsedURL = new URL(destination);
+    } catch {
+        return res.status(400).json({
+            message: "Invalid URL"
+        });
+    }
+
+    if (
+        parsedURL.protocol !== "https:" ||
+        !allowedHosts.has(parsedURL.hostname) ||
+        parsedURL.username ||
+        parsedURL.password ||
+        parsedURL.port
+    ) {
+        return res.status(403).json({
+            message: "Destination not allowed"
+        });
+    }
+
+    res.redirect(302, parsedURL.href);
+});
+
+# Challenge B: Build an API with content negotiation
+Create:
+GET /api/info
+
+
+Requirements:
+- If the client accepts JSON, return JSON.
+- If the client accepts plain text, return text.
+- If neither is acceptable, return 406 Not Acceptable.
+Solution
+
+app.get("/api/info", (req, res) => {
+    const data = {
+        application: "Backend Masterclass",
+        version: "1.0",
+        status: "running"
+    };
+
+    const acceptedType = req.accepts([
+        "json",
+        "text"
+    ]);
+
+    if (acceptedType === "json") {
+        return res.json(data);
+    }
+
+    if (acceptedType === "text") {
+        return res.type("text").send(
+            `Application: ${data.application}\n` +
+            `Version: ${data.version}\n` +
+            `Status: ${data.status}`
+        );
+    }
+
+    return res.status(406).json({
+        message: "Supported formats: JSON and text"
+    });
+});

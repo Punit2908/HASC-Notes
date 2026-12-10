@@ -1,43 +1,116 @@
 {
-    "reactSnippets.settings.importReactOnTop": false,
+  // ==========================================
+  // PROJECT EDITOR
+  // ==========================================
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.detectIndentation": false,
+  "editor.wordWrap": "off",
+  "editor.suggestSelection": "first",
 
-    // === IntelliSense / Auto-completion ===
-    "editor.quickSuggestions": {
-        "other": true,
-        "comments": false,
-        "strings": true
-    },
-    "editor.acceptSuggestionOnEnter": "on",
-    "editor.acceptSuggestionOnCommitCharacter": true,
-    "editor.wordBasedSuggestions": "matchingDocuments",
-    "editor.parameterHints.enabled": true,
-    "editor.snippetSuggestions": "top",
+  // ==========================================
+  // JAVASCRIPT / JSX
+  // ==========================================
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[html]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[css]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
 
-    // === JavaScript / TypeScript Auto-imports ===
-    "javascript.suggest.autoImports": true,
-    "javascript.suggest.completeFunctionCalls": true,
-    "javascript.suggest.names": true,
-    "javascript.suggest.paths": true,
+  // ==========================================
+  // PRETTIER PROJECT RULES
+  // ==========================================
+  "prettier.requireConfig": false,
+  "prettier.semi": true,
+  "prettier.singleQuote": true,
+  "prettier.tabWidth": 2,
+  "prettier.printWidth": 100,
+  "prettier.trailingComma": "es5",
 
-    // === Emmet for HTML/CSS ===
-    "emmet.triggerExpansionOnTab": true,
-    "emmet.includeLanguages": {
-        "javascript": "javascriptreact",
-        "html": "html"
-    },
+  // ==========================================
+  // INTELLISENSE
+  // ==========================================
+  "javascript.suggest.autoImports": true,
+  "typescript.suggest.autoImports": true,
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "editor.quickSuggestions": {
+    "other": "on",
+    "comments": "off",
+    "strings": "on"
+  },
+  "editor.parameterHints.enabled": true,
+  "editor.inlineSuggest.enabled": true,
 
-    // === Suggest widget ===
-    "editor.suggest.fontSize": 14,
-    "editor.suggest.lineHeight": 1.5,
-    "editor.suggest.selection": "first",
-    "editor.suggest.showIcons": true,
-    "editor.suggest.showWords": true,
-    "editor.suggest.showStatusBar": true,
+  // ==========================================
+  // REACT / EMMET
+  // ==========================================
+  "emmet.includeLanguages": {
+    "javascript": "javascriptreact"
+  },
+  "emmet.triggerExpansionOnTab": true,
 
-    // === Inline suggestions (GitHub Copilot style, native VS Code) ===
-    "editor.inlineSuggest.enabled": true,
+  // ==========================================
+  // EXPLORER
+  // ==========================================
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "package.json": "package-lock.json, yarn.lock, pnpm-lock.yaml, bun.lock",
+    "vite.config.*": "vite.config.*.timestamp-*",
+    ".env": ".env.*"
+  },
 
-    // === Bracket pair colorization ===
-    "editor.bracketPairColorization.enabled": true,
-    "editor.guides.bracketPairs": true
+  // ==========================================
+  // EXCLUSIONS
+  // ==========================================
+  "files.exclude": {
+    "**/.git": true,
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/.next": true,
+    "**/coverage": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/.next": true,
+    "**/coverage": true
+  },
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/dist/**": true,
+    "**/build/**": true,
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true
+  },
+
+  // ==========================================
+  // TERMINAL
+  // ==========================================
+  "terminal.integrated.scrollback": 10000,
+  "terminal.integrated.enablePersistentSessions": true,
+
+  // ==========================================
+  // DEBUGGING
+  // ==========================================
+  "debug.javascript.autoAttachFilter": "smart"
 }

@@ -130,6 +130,12 @@ app.patch("/students/:id",(req,res)=>{
   });
 });
 
+app.get("/user",(req,res)=>{
+  console.log(req.ip);
+  
+  res.send("Welcome to user page");
+})
+
 app.listen(3000, () => {
   console.log("Server started at port 3000");
 });
