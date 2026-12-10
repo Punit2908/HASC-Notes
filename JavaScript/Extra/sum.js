@@ -10,6 +10,5 @@ console.log(substract(2, 3));
 const asd = "12+32+32";
 console.log(eval(asd));
 
-const add = (a,b) =>{
-  return a+b;
-}
+const add = (a, b) => a + b;
+console.log(add(2, 3));
