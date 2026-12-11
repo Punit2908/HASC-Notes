@@ -70,7 +70,8 @@
   // ==========================================
   // EXPLORER
   // ==========================================
-  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.enabled": false,
+  // "explorer.fileNesting.enabled": false,
   "explorer.fileNesting.patterns": {
     "package.json": "package-lock.json, yarn.lock, pnpm-lock.yaml, bun.lock",
     "vite.config.*": "vite.config.*.timestamp-*",
