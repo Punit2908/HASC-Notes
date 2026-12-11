@@ -9,6 +9,8 @@
   "editor.detectIndentation": false,
   "editor.wordWrap": "off",
   "editor.suggestSelection": "first",
+  //stoping importing react on top from es7 snippet
+  "reactSnippets.settings.importReactOnTop": false,
 
   // ==========================================
   // JAVASCRIPT / JSX
@@ -74,7 +76,7 @@
   // "explorer.fileNesting.enabled": false,
   "explorer.fileNesting.patterns": {
     "package.json": "package-lock.json, yarn.lock, pnpm-lock.yaml, bun.lock",
-    "vite.config.*": "vite.config.*.timestamp-*",
+    // "vite.config.*": "vite.config.*.timestamp-*",
     ".env": ".env.*"
   },
 
@@ -113,5 +115,5 @@
   // ==========================================
   // DEBUGGING
   // ==========================================
-  "debug.javascript.autoAttachFilter": "smart"
+  "debug.javascript.autoAttachFilter": "disabled"
 }

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>Registration Form</h2>
+    <form action="submit">
+      <fieldset>
+        <legend align="center">Registration Form</legend>
+        <label for="name">Enter a name: </label>
+        <input type="text" id="name" placeholder="Username" name="name" required />
+        <br />
+        <!-- <hr> -->
+        <input type="email" placeholder="Enter Email" name="email" />
+        <br />
+        <input type="password" placeholder="Enter Password" name="pass" />
+        <br />
+        <input type="number" placeholder="Enter Mobile" name="mobile" />
+        <br />
+        <input type="date" name="dob" />
+        <br />
+        <input type="datetime-local" name="dob-local" id="dob-local" />
+        <br />
+        <div>Choose subjects</div>
+        English
+        <input type="checkbox" name="English" id="English" />
+        Hindi
+        <input type="checkbox" name="Hindi" id="Hindi" />
+        Maths
+        <input type="checkbox" name="Maths" id="Maths" />
+        <br />
+        <div>Choose your gender</div>
+        Male
+        <input type="radio" name="gender" value="male" />
+        Female
+        <input type="radio" name="gender" value="female" />
+        <br />
+        <input type="reset" value="reset" />
+
+        <input type="submit" value="submit" />
+      </fieldset>
+    </form>
+  </body>
+</html>
