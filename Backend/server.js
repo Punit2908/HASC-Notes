@@ -29,7 +29,9 @@ const users = [
 let nextId = 4;
 
 app.get('/users', (req, res) => {
-  res.status(200).json(users);
+  setTimeout(()=>{
+    res.status(200).json(users);
+  },3000)
 });
 
 app.post('/users', (req, res) => {
