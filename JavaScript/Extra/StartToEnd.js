@@ -106,3 +106,45 @@
 // const roundNum = Math.round(Math.random()*2)+96;
 // console.log(roundNum);
 
+// console.log(Math.PI)
+// console.log(Math.E);
+//Power of any number
+// console.log(Math.pow(8,6))
+// Square root of any number
+// console.log(Math.sqrt(4))
+// Square root of any number
+// console.log(Math.sqrt(16))
+// Square root of any number
+// console.log(Math.sqrt(25))
+// Square root of any number
+// console.log(Math.sqrt(36))
+// Square root of any number
+// console.log(Math.sqrt(49))
+// Square root of any number
+// console.log(Math.sqrt(64))
+// Square root of any number
+// console.log(Math.sqrt(81))
+// Square root of any number
+// console.log(Math.sqrt(100))
+
+//Min and Max
+// console.log(Math.min(1,2,3,4,5))
+// console.log(Math.max(1,2,3,4,5))
+
+//Absolute value
+// console.log(Math.abs(-5))
+// console.log(Math.abs(5))
+
+//switch case
+// switch (false) {
+//   case 4 > 2:
+//     console.log('True statement');
+//     break;
+//   case 3 > 1:
+//     console.log('Second true statement');
+//     break;
+//   default:
+//     console.log('default statement');
+//     break;
+// }
+
