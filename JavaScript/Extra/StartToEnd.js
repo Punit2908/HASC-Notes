@@ -99,9 +99,10 @@
 // const randomNumber = Math.random()*10;
 // console.log(Math.ceil(randomNumber));
 //random number 96-98
-const floorNum = Math.floor(Math.random()*3)+96;
-console.log(floorNum);
-const ceilNum = Math.ceil(Math.random()*3)+95;
-console.log(ceilNum);
-const roundNum = Math.round(Math.random()*2)+96;
-console.log(roundNum);
+// const floorNum = Math.floor(Math.random()*3)+96;
+// console.log(floorNum);
+// const ceilNum = Math.ceil(Math.random()*3)+95;
+// console.log(ceilNum);
+// const roundNum = Math.round(Math.random()*2)+96;
+// console.log(roundNum);
+
