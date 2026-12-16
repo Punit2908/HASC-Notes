@@ -1,9 +1,40 @@
 
-# Session 14: System Hacking – Authentication, Password Security and Privilege Management
+# Session 14: System Hacking – System Access, Password Auditing and Privilege Security
 
 **Made by:** Punit Jangra  
 **Duration:** 3–3.5 Hours  
-**Level:** Beginner to Intermediate
+**Level:** Beginner to Intermediate  
+**Course:** Ethical Hacking – Cyber Security
+
+---
+
+# Today's Mission
+
+Imagine that a company has asked you to assess one of its internal servers.
+
+Previous sessions have already helped you:
+
+- Discover the server.
+- Identify its open ports.
+- Enumerate its network services.
+- Identify possible vulnerabilities.
+- Understand vulnerability reports.
+
+Now the company wants to know:
+
+- How are users authenticated?
+- Are passwords stored securely?
+- Are weak credentials a security concern?
+- Which users have administrative privileges?
+- Are remote access services configured securely?
+- Could an ordinary account gain more access than it should?
+- How can the organization reduce the risk of unauthorized system access?
+
+This is where **System Hacking and System Security Assessment** becomes important.
+
+We will use controlled password-auditing exercises, inspect system access configurations and learn the Metasploit Framework.
+
+> **Lab safety:** Perform practical activities only on your own machines or instructor-provided targets. Password auditing must use generated classroom hashes, never real employee credentials. Keep intentionally vulnerable virtual machines on an isolated network.
 
 ---
 
@@ -11,18 +42,18 @@
 
 By the end of this session, students should be able to:
 
-1. Explain what system hacking means in ethical hacking.
-2. Understand authentication and authorization.
-3. Explain how Linux and Windows manage user accounts.
-4. Understand password storage and password hashing.
-5. Differentiate between password hashing and encryption.
-6. Audit sample password hashes using John the Ripper.
-7. Understand Hashcat and its password-auditing capabilities.
-8. Understand how Metasploit Framework is organized.
-9. Perform safe service inspection using Metasploit.
-10. Understand Linux privileges and common privilege misconfigurations.
-11. Identify security weaknesses in authentication and access control.
-12. Recommend appropriate system-hardening measures.
+1. Explain system hacking in the context of an ethical security assessment.
+2. Understand the stages involved in gaining and maintaining system access.
+3. Differentiate authentication, authorization and privilege escalation.
+4. Explain how password auditing works.
+5. Use John the Ripper to audit sample password hashes.
+6. Understand Hashcat and its supported hash modes.
+7. Identify weak account and remote-access configurations.
+8. Inspect administrative privileges on Linux.
+9. Understand the purpose and structure of Metasploit Framework.
+10. Identify common Metasploit module types.
+11. Use a safe Metasploit auxiliary module in an isolated lab.
+12. Document findings and recommend system-hardening measures.
 
 ---
 
@@ -30,339 +61,368 @@ By the end of this session, students should be able to:
 
 ## 2. What Is System Hacking?
 
-System hacking is the process of investigating and testing the security of a computer system to understand how an attacker might gain unauthorized access, misuse privileges or compromise system resources.
+System hacking is the process of assessing how a computer system could be accessed, controlled or misused through weaknesses in authentication, software, configuration or access controls.
 
-In ethical hacking, these activities are performed only with explicit authorization.
+In ethical hacking, this process is performed with permission to identify weaknesses before they are abused.
 
-A system may be exposed to weaknesses such as:
+A system may have weaknesses such as:
 
-- Weak passwords.
-- Poor authentication settings.
-- Unnecessary user accounts.
-- Incorrect file permissions.
-- Excessive administrative privileges.
-- Unpatched operating systems.
-- Insecure remote access.
-- Misconfigured services.
+- Weak or reused passwords.
+- Insecure remote login settings.
+- Unnecessary administrator accounts.
+- Excessive privileges.
+- Outdated operating systems.
+- Insecure service configurations.
+- Exposed credentials.
+- Incorrectly configured authentication policies.
 
 ### Real-world example
 
-Imagine a company has a Linux server used by employees.
+Consider a company's Linux server.
 
-The server contains:
+It contains:
 
 - Employee accounts.
 - Company documents.
 - Application files.
-- Database credentials.
+- Database connection details.
 - Administrative accounts.
 
-Suppose an employee uses a weak password.
+Suppose an employee account uses a weak password.
 
-If an unauthorized person gains access to that account, the impact depends on what that account can access.
+If that account is compromised, the attacker may gain access to the files and services available to that user.
 
-If the account has excessive privileges, the consequences could be much more serious.
+If the account also has unnecessary administrative privileges, the possible impact becomes much greater.
 
-This is why authentication and privilege management are important parts of system security.
+The important question is not simply whether someone can log in.
 
-## 3. What Are the Main Stages of System Hacking?
+It is also:
 
-A simplified security assessment may involve:
+**What can that person do after logging in?**
+
+## 3. The System Access Lifecycle
+
+A simplified system-security assessment can be represented as:
 
 ```text
-Information Gathering
-        |
-        v
-Service Investigation
-        |
-        v
-Vulnerability Analysis
-        |
-        v
-Authentication Assessment
-        |
-        v
-Access Control Assessment
-        |
-        v
-Security Impact Evaluation
-        |
-        v
-Remediation and Hardening
+Identify the Target
+       |
+       v
+Investigate Available Services
+       |
+       v
+Review Authentication
+       |
+       v
+Assess Access Controls
+       |
+       v
+Evaluate Security Weaknesses
+       |
+       v
+Validate Findings
+       |
+       v
+Recommend Remediation
 ```
 
-These stages help us investigate how a system could be compromised and how to protect it.
+This is a simplified learning model, not a mandatory sequence for every penetration test.
+
+## 4. Important Terms
+
+| Term | Meaning |
+|---|---|
+| Authentication | Verifying a user's identity |
+| Authorization | Determining what an authenticated user can access |
+| Credential | Information used to authenticate |
+| Password Hash | A derived value used for password verification |
+| Privilege | Permission to perform a particular action |
+| Privilege Escalation | Obtaining permissions beyond the current authorized level |
+| Session | A period of interaction between a user and a system |
+| Account Lockout | Temporarily preventing login after a defined number of failed attempts |
+
+### Authentication vs Authorization
+
+Authentication answers:
+
+**Who are you?**
+
+Authorization answers:
+
+**What are you allowed to do?**
+
+Example:
+
+A student logs into a college LMS.
+
+- The login process verifies the student's identity.
+- The application allows the student to view course material.
+- The application does not allow the student to delete other students' accounts.
+
+The first step is authentication. The permission checks are authorization.
 
 ---
 
-# PART 2: Authentication and Authorization
+# PART 2: Understanding System Access and Privileges
 
-## 4. What Is Authentication?
+## 5. Standard User vs Administrator
 
-Authentication is the process of verifying the identity of a user or system.
+Operating systems separate ordinary user activities from administrative operations.
 
-In simple terms:
+### Linux
 
-**Authentication answers: Who are you?**
+Linux commonly uses:
 
-For example, when you log into a computer, the system checks whether your credentials belong to a valid account.
+- Standard user accounts.
+- Root account.
+- `sudo` for authorized administrative operations.
 
-Common authentication methods include:
+### Windows
 
-1. Password authentication.
-2. PIN authentication.
-3. Fingerprint authentication.
-4. Face recognition.
-5. Security keys.
-6. Multi-factor authentication.
+Windows commonly uses:
 
-### Example
+- Standard user accounts.
+- Administrator accounts.
+- User Account Control (UAC).
 
-A user enters:
-
-```text
-Username: student01
-Password: ********
-```
-
-The system verifies the credentials before allowing access.
-
-## 5. What Is Authorization?
-
-Authorization determines what an authenticated user is allowed to do.
-
-**Authorization answers: What are you allowed to access?**
-
-For example:
-
-| User | Permission |
+| Linux | Windows |
 |---|---|
-| Student | Read course material |
-| Teacher | Manage course material |
-| Administrator | Manage the entire system |
+| Root | Administrator |
+| `sudo` | UAC elevation |
+| User groups | Security groups |
+| File permissions | NTFS permissions |
+| `sudoers` | Local security policy and group membership |
 
-A user may successfully log in but still be unable to access administrative functions.
+The exact permission model differs, but the principle is similar: users should receive only the access they need.
 
-That is authorization working correctly.
+## 6. What Is Privilege Escalation?
 
-## 6. Authentication vs Authorization
+Privilege escalation occurs when a user or process obtains permissions beyond those originally assigned.
 
-| Authentication | Authorization |
-|---|---|
-| Verifies identity | Determines permissions |
-| Happens before access is granted | Determines allowed actions |
-| Checks credentials | Checks roles and privileges |
-| Example: Password verification | Example: Accessing an admin panel |
+There are two common categories.
 
-### Classroom example
+### A. Vertical Privilege Escalation
 
-Imagine a college LMS.
-
-A student logs in successfully.
-
-The student can view lessons but cannot delete other students' accounts.
-
-- Login verification is authentication.
-- Restriction on account deletion is authorization.
-
-## 7. What Is Multi-Factor Authentication?
-
-Multi-factor authentication, or MFA, requires users to prove their identity using multiple independent authentication factors.
-
-The common factors are:
-
-| Factor | Example |
-|---|---|
-| Something you know | Password or PIN |
-| Something you have | Security key or authenticator device |
-| Something you are | Fingerprint or face recognition |
-
-### Example
-
-A user logs in using:
-
-1. Password.
-2. Authenticator application code.
-
-Even if someone obtains the password, they may still be unable to access the account without the second factor.
-
-### Why is MFA important?
-
-- Reduces the impact of stolen passwords.
-- Makes account takeover more difficult.
-- Adds another layer of security.
-- Protects important administrative accounts.
-
-**Important:** SMS-based codes are better than password-only authentication in many situations, but phishing-resistant authentication methods such as hardware security keys are generally stronger.
-
----
-
-# PART 3: Password Security
-
-## 8. Why Are Passwords Important?
-
-Passwords are one of the most common authentication methods.
-
-However, weak passwords create security risks.
-
-Examples of weak passwords:
-
-```text
-123456
-password
-admin123
-qwerty
-welcome123
-```
-
-These passwords are predictable and may be discovered easily.
-
-### Characteristics of a Strong Password
-
-A strong password should:
-
-- Be long.
-- Be unique for every account.
-- Avoid personal information.
-- Avoid common patterns.
-- Not be reused across websites.
-- Be stored in a password manager where appropriate.
-
-A long, randomly generated password is generally more resistant to guessing than a short, predictable password.
-
-## 9. How Are Passwords Stored?
-
-A common misconception is that websites store everyone's passwords as readable text.
-
-Secure systems should not store passwords in plaintext.
-
-Instead, they store password hashes produced using password-hashing algorithms.
-
-### Example
-
-Suppose a user creates this password:
-
-```text
-MyStrongPassword123!
-```
-
-The application processes it through a password-hashing function.
-
-The stored value looks more like:
-
-```text
-$argon2id$v=19$m=65536,t=3,p=4$...
-```
-
-The exact format depends on the algorithm and configuration.
-
-When the user logs in again:
-
-1. The user enters a password.
-2. The application processes it using the stored hashing parameters.
-3. It compares the result with the stored password hash.
-4. If verification succeeds, authentication is granted.
-
-The application does not need to decrypt the stored password.
-
-## 10. What Is Hashing?
-
-Hashing converts input data into a fixed-format output using a hash function.
+A user gains a higher level of access.
 
 Example:
 
 ```text
-Input:
-Hello
-
-SHA-256 Output:
-185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969
+Standard User
+     |
+     v
+Administrator
 ```
 
-Important properties:
+### B. Horizontal Privilege Escalation
 
-- The same input produces the same output for a given hash function.
-- Small input changes produce significantly different outputs.
-- A secure cryptographic hash is designed to make reversing the original input computationally difficult.
+A user accesses another account's resources without gaining a higher privilege level.
 
-### Hashing vs Encryption
+Example:
 
-| Hashing | Encryption |
+```text
+User A
+  |
+  v
+Accesses User B's private data
+```
+
+### Why can privilege escalation happen?
+
+Common causes include:
+
+- Incorrect permissions.
+- Misconfigured administrative tools.
+- Vulnerable software.
+- Insecure service configurations.
+- Poorly protected credentials.
+- Excessive privileges.
+
+### Important distinction
+
+Finding a possible privilege-escalation weakness does not prove it can be exploited.
+
+A security analyst must verify the relevant conditions and document the evidence.
+
+## 7. Review Linux Administrative Access
+
+We already studied Linux users and permissions in earlier sessions. We will now use that knowledge for a security audit.
+
+Identify the current user:
+
+```bash
+whoami
+```
+
+Display user and group information:
+
+```bash
+id
+```
+
+Review the current user's groups:
+
+```bash
+groups
+```
+
+Check permitted sudo operations:
+
+```bash
+sudo -l
+```
+
+### What should an analyst look for?
+
+- Does an ordinary account have unnecessary administrative access?
+- Are administrative commands restricted appropriately?
+- Are old or unused accounts still active?
+- Are service accounts being used interactively without a reason?
+- Are privileged operations documented?
+
+### Practical observation
+
+Run:
+
+```bash
+id
+sudo -l
+```
+
+Record the current account and the administrative operations it is allowed to perform.
+
+Do not change account permissions during this exercise.
+
+## 8. The Principle of Least Privilege
+
+The principle of least privilege means that users and applications should receive only the access required to perform their assigned tasks.
+
+Example:
+
+| Account | Appropriate access |
 |---|---|
-| Designed to be one-way | Designed to be reversible with the key |
-| No decryption operation | Can be decrypted with the appropriate key |
-| Used for password verification | Used to protect information confidentiality |
-| Example: SHA-256 | Example: AES |
+| Student | Access course material |
+| Teacher | Manage course material |
+| Web application account | Access required application files |
+| Database service account | Access required database resources |
+| Administrator | Perform approved system administration |
 
-### Important security distinction
+Why is this important?
 
-SHA-256 is a cryptographic hash function, but it should not be used alone as a password-storage mechanism.
+If an account is compromised, its available permissions limit the damage that can be caused.
 
-Password storage should use dedicated algorithms such as:
+---
+
+# PART 3: Password Security and Auditing
+
+## 9. What Is Password Auditing?
+
+Password auditing is the process of evaluating password strength and password-storage security.
+
+Organizations use it to identify weak password practices and improve authentication security.
+
+Password auditing may examine:
+
+- Password policy.
+- Password reuse.
+- Weak password patterns.
+- Password-storage algorithms.
+- Salt usage.
+- Authentication configuration.
+- Account lockout policies.
+
+### Example
+
+Suppose an organization uses these passwords:
+
+```text
+admin123
+welcome123
+company2026
+```
+
+These are predictable patterns.
+
+A password audit helps identify whether users are choosing passwords that are too easy to guess.
+
+## 10. How Does Password Auditing Work?
+
+A password-auditing tool can test candidate passwords against authorized password hashes.
+
+Simplified process:
+
+```text
+Sample Password Hash
+        |
+        v
+Password Auditing Tool
+        |
+        v
+Generate Candidate Passwords
+        |
+        v
+Process Candidate Passwords
+        |
+        v
+Compare Results
+        |
+        v
+Report Matching Candidates
+```
+
+If a candidate matches a hash, the tool has demonstrated that the password was discoverable using the tested candidates.
+
+It does not mean every password can be recovered.
+
+## 11. Quick Revision: Password Hashing
+
+A secure application should not store user passwords as readable plaintext.
+
+Instead, it should use a suitable password-hashing algorithm.
+
+Examples:
 
 - Argon2id.
 - bcrypt.
 - scrypt.
 - PBKDF2.
 
-These algorithms are designed to make password guessing more expensive.
+A password-hashing function is deliberately designed to make large-scale guessing more expensive.
 
-## 11. What Is a Salt?
+### What Is a Salt?
 
-A salt is a random value added to a password before hashing.
+A salt is a random value used with a password before password hashing.
 
-Consider two users choosing the same password.
+It helps prevent identical passwords from producing identical stored hashes when unique salts are used.
 
-Without unique salts, a system using the same hashing process could produce identical hashes.
+### Important
 
-With different salts, their stored password hashes will be different.
+SHA-256 is a cryptographic hash function, but using it directly for password storage is not recommended.
 
-### Example
+We will use a plain SHA-256 hash only for a small educational demonstration because it is easy to reproduce.
 
-```text
-User A:
-Password + Salt A
-       |
-       v
-Password Hash A
-
-User B:
-Password + Salt B
-       |
-       v
-Password Hash B
-```
-
-### Why use salts?
-
-- Prevent identical passwords from producing identical stored hashes.
-- Make precomputed hash lookup tables less useful.
-- Increase the work required for large-scale password guessing.
-
-Modern password-hashing libraries normally handle salts automatically.
+Do not use this demonstration as a real password-storage design.
 
 ---
 
-# PART 4: Password Auditing with John the Ripper
+# PART 4: John the Ripper
 
 ## 12. What Is John the Ripper?
 
 John the Ripper is a password-auditing tool.
 
-It helps security professionals evaluate the strength of passwords by testing whether known password hashes can be matched against candidate passwords.
+It can test candidate passwords against supported password hashes.
 
-It supports several password hash formats.
+Security professionals use it to:
 
-### Real-world use cases
+- Audit sample password hashes.
+- Evaluate password policies.
+- Identify weak passwords in authorized assessments.
+- Demonstrate why predictable passwords are dangerous.
 
-- Auditing password policies.
-- Testing sample password hashes.
-- Identifying weak passwords in an authorized assessment.
-- Evaluating the effectiveness of password security controls.
+We will use only hashes generated for this classroom exercise.
 
-**Important:** We will only use hashes generated specifically for this classroom exercise.
-
-## 13. Install John the Ripper
+## 13. Installation
 
 ### Arch Linux
 
@@ -377,58 +437,21 @@ sudo apt update
 sudo apt install john
 ```
 
-Verify:
+Verify installation:
 
 ```bash
 john --version
 ```
 
-## 14. Understanding the Password-Auditing Process
+## 14. Generate a Classroom Test Hash
 
-A simplified password audit works like this:
-
-```text
-Sample Password Hash
-         |
-         v
-Password Auditing Tool
-         |
-         v
-Generate Candidate Passwords
-         |
-         v
-Hash Candidate Passwords
-         |
-         v
-Compare Results
-         |
-         v
-Report Matching Candidates
-```
-
-If a candidate matches the sample hash, the tool has demonstrated that the password was guessable using the tested candidates.
-
-It does not mean every password can be recovered.
-
-## 15. Generate a Classroom Test Hash
-
-We will generate a sample SHA-256 hash from a known practice password.
-
-Create a file:
+Create a sample password:
 
 ```bash
-nano sample-password.txt
+printf '%s' 'CyberLab123' > sample-password.txt
 ```
 
-Enter:
-
-```text
-CyberLab123
-```
-
-Save the file.
-
-Generate a hash:
+Generate its SHA-256 hash:
 
 ```bash
 sha256sum sample-password.txt
@@ -437,40 +460,28 @@ sha256sum sample-password.txt
 Example output:
 
 ```text
-<sha256-hash>  sample-password.txt
+<generated-hash>  sample-password.txt
 ```
 
-The actual hash will be generated on your machine.
+The actual hash will be different from a placeholder. Copy the generated hash value.
 
-### Important
-
-A plain SHA-256 hash is being used here only to demonstrate basic hash matching.
-
-It is not an appropriate password-storage format for a real application.
-
-## 16. Create a John the Ripper Test File
-
-John expects a password-hash file in a supported format.
-
-For this demonstration, use a SHA-256 test hash.
-
-Create a file:
+### Create a Hash File
 
 ```bash
 nano hashes.txt
 ```
 
-Put the generated hash on one line:
+Paste the generated hash on one line:
 
 ```text
-<your-generated-sha256-hash>
+<generated-sha256-hash>
 ```
 
-Save it.
+Save the file.
 
-## 17. Create a Small Wordlist
+## 15. Create a Small Wordlist
 
-A wordlist is a collection of candidate passwords.
+A wordlist contains candidate passwords.
 
 Create one:
 
@@ -490,56 +501,40 @@ student123
 
 Save the file.
 
-## 18. Run John the Ripper
-
-Use the raw SHA-256 format:
+## 16. Run John the Ripper
 
 ```bash
 john --format=Raw-SHA256 --wordlist=wordlist.txt hashes.txt
 ```
 
-Show recovered candidates:
+Display matching results:
 
 ```bash
 john --show --format=Raw-SHA256 hashes.txt
 ```
 
-Expected result:
+### Understanding the command
 
-```text
-<matching-candidate> (?)
-```
-
-The output format can vary depending on the version.
-
-### Understand the command
-
-| Part | Purpose |
+| Option | Meaning |
 |---|---|
 | `john` | Starts John the Ripper |
 | `--format=Raw-SHA256` | Specifies the hash format |
-| `--wordlist=wordlist.txt` | Supplies candidate passwords |
+| `--wordlist=wordlist.txt` | Provides candidate passwords |
 | `hashes.txt` | Contains the sample hash |
 
-### What did we learn?
+### What should students observe?
 
-We generated a password hash and tested whether a small list of candidate passwords contained the original password.
+The tool should identify the matching candidate if it is present in the supplied wordlist and the hash format is correct.
 
-This demonstrates why predictable passwords are dangerous.
+### Why might it fail?
 
-## 19. Why Is Wordlist Auditing Not Always Successful?
+- The candidate password is not in the wordlist.
+- The hash was copied incorrectly.
+- The selected hash format is wrong.
+- The file contains unexpected characters.
+- The hash algorithm is not supported by the selected format.
 
-The password may not appear in the provided wordlist.
-
-For example:
-
-- The password may be randomly generated.
-- It may be very long.
-- It may contain unpredictable combinations.
-- The wordlist may be incomplete.
-- The hash algorithm may be computationally expensive.
-
-A failed match does not prove that a password is secure.
+A failed match does not prove that the password is strong.
 
 It only means the tested candidates did not produce a match.
 
@@ -547,26 +542,26 @@ It only means the tested candidates did not produce a match.
 
 # PART 5: Hashcat
 
-## 20. What Is Hashcat?
+## 17. What Is Hashcat?
 
-Hashcat is an advanced password recovery and auditing tool.
+Hashcat is an advanced password-auditing and recovery tool.
 
-It supports many hash algorithms and can use CPU or compatible GPU hardware.
+It supports many hash formats and can use compatible CPU or GPU computing resources.
 
-Security professionals use it to evaluate the strength of password hashes in authorized assessments.
+Security professionals use it to assess the strength of password hashes in authorized environments.
 
 ### John the Ripper vs Hashcat
 
 | John the Ripper | Hashcat |
 |---|---|
-| Password auditing tool | Password recovery and auditing tool |
-| Supports many formats | Supports many formats |
-| CPU and supported accelerator options | Strong GPU acceleration support |
-| Useful for teaching and audits | Useful for larger password-auditing workloads |
+| Password-auditing tool | Password-auditing and recovery tool |
+| Supports many hash formats | Supports many hash formats |
+| Useful for classroom audits | Useful for larger auditing workloads |
+| Supports CPU and available accelerators | Strong support for GPU acceleration |
 
-Both tools are useful. Students should understand the concepts before attempting large-scale audits.
+Both tools are useful. Students should first understand hashing, salts and password security.
 
-## 21. Install Hashcat
+## 18. Installation
 
 ### Arch Linux
 
@@ -587,51 +582,43 @@ Verify:
 hashcat --version
 ```
 
-Check available devices:
+Check available compute devices:
 
 ```bash
 hashcat -I
 ```
 
-The available hardware depends on installed drivers and supported compute backends.
+Available devices depend on the hardware and installed drivers.
 
-## 22. Understand Hashcat Modes
+## 19. Understanding Hashcat Modes
 
-Hashcat uses numeric identifiers for supported hash formats.
+Hashcat uses numeric identifiers for hash formats.
 
-For example:
+A few examples:
 
-| Hash type | Example mode |
+| Hash type | Mode |
 |---|---:|
 | MD5 | 0 |
 | SHA-1 | 100 |
 | SHA-256 | 1400 |
 
-These identifiers are useful when identifying which format to test.
-
-### View hashcat help
-
-```bash
-hashcat --help
-```
-
-Find hash-mode information in the documentation:
+For complete information, consult:
 
 https://hashcat.net/wiki/doku.php?id=example_hashes
 
-## 23. Classroom Hashcat Demonstration
+## 20. Classroom Practical
 
-Use the sample SHA-256 hash generated earlier.
+Use the same sample SHA-256 hash from the previous exercise.
 
-Create a file:
+Create:
 
 ```bash
 nano hashcat-sample.txt
 ```
 
-Paste the hash into it.
+Paste the generated hash into the file.
 
-Use the provided classroom wordlist for the offline audit:
+Run the classroom wordlist audit:
 
 ```bash
 hashcat -m 1400 -a 0 hashcat-sample.txt wordlist.txt
@@ -639,284 +626,50 @@ hashcat -m 1400 -a 0 hashcat-sample.txt wordlist.txt
 
 Explanation:
 
-- `-m 1400`: Selects the SHA-256 hash mode.
-- `-a 0`: Uses a dictionary attack mode.
-- `hashcat-sample.txt`: Contains the test hash.
+- `-m 1400`: Selects SHA-256.
+- `-a 0`: Selects dictionary attack mode.
+- `hashcat-sample.txt`: Contains the sample hash.
 - `wordlist.txt`: Contains the candidate passwords.
 
-Show the result:
+Display results:
 
 ```bash
 hashcat -m 1400 --show hashcat-sample.txt
 ```
 
-### Important observation
+### Student comparison
 
-The same weak password can be tested using both John the Ripper and Hashcat.
+Use the same hash and wordlist with both tools.
 
-The purpose is to understand password auditing, not to compete over which tool recovers a password faster.
+Record:
 
----
+| Question | John | Hashcat |
+|---|---|---|
+| Did the candidate match? | | |
+| Which hash format was selected? | | |
+| What command was used? | | |
+| What did the result demonstrate? | | |
 
-# PART 6: Understanding Privileges and Access Control
-
-## 24. What Are User Privileges?
-
-A privilege determines what actions a user can perform on a system.
-
-For example:
-
-- Read a file.
-- Modify a file.
-- Install software.
-- Start or stop services.
-- Create accounts.
-- Modify system configurations.
-
-A user with excessive privileges can cause much greater damage if their account is compromised.
-
-## 25. Standard User vs Administrator
-
-### Linux
-
-Linux commonly uses:
-
-- Standard user accounts.
-- Root account.
-- `sudo` for authorized administrative operations.
-
-### Windows
-
-Windows commonly uses:
-
-- Standard user accounts.
-- Administrator accounts.
-- User Account Control (UAC).
-
-### Comparison
-
-| Linux | Windows |
-|---|---|
-| Root | Administrator |
-| `sudo` | UAC elevation |
-| File permissions | NTFS permissions |
-| Groups | Groups |
-| `sudoers` | Local security policies and group membership |
-
-## 26. Linux Permission Review
-
-Linux uses three basic permission categories:
-
-| Permission | Meaning |
-|---|---|
-| Read (`r`) | View file contents |
-| Write (`w`) | Modify file contents |
-| Execute (`x`) | Execute a file or access a directory |
-
-These permissions apply to:
-
-- Owner.
-- Group.
-- Others.
-
-Example:
-
-```bash
-ls -l example.txt
-```
-
-Output:
-
-```text
--rw-r--r-- 1 student student 120 Nov 23 example.txt
-```
-
-Interpretation:
-
-```text
-- rw- r-- r--
-  |   |   |
-  |   |   +---- Others
-  |   +-------- Group
-  +------------ Owner
-```
-
-The owner can read and write.
-
-The group and other users can only read.
-
-## 27. Why Are Excessive Permissions Dangerous?
-
-Suppose a sensitive file contains application credentials.
-
-If every user can read that file, the credentials may be exposed.
-
-Example of an overly permissive file:
-
-```bash
-chmod 777 secret.txt
-```
-
-This allows all users to read, write and execute the file.
-
-For a normal text file, that is usually unnecessary and dangerous.
-
-A more restrictive example:
-
-```bash
-chmod 600 secret.txt
-```
-
-Only the file owner can read and write it.
-
-### Practical exercise
-
-Create a test file:
-
-```bash
-touch confidential.txt
-```
-
-Inspect permissions:
-
-```bash
-ls -l confidential.txt
-```
-
-Change permissions:
-
-```bash
-chmod 600 confidential.txt
-```
-
-Inspect again:
-
-```bash
-ls -l confidential.txt
-```
-
-Discuss why sensitive files should have restricted access.
+The objective is to understand the process, not to recover real people's passwords.
 
 ---
 
-# PART 7: Privilege Management and Security Auditing
+# PART 6: Metasploit Framework
 
-## 28. Understanding sudo
-
-`sudo` allows authorized users to execute commands with elevated privileges.
-
-Example:
-
-```bash
-sudo apt update
-```
-
-The user performs an administrative operation without needing to log in directly as root.
-
-### Check sudo permissions
-
-```bash
-sudo -l
-```
-
-This displays the commands the current user is permitted to run through sudo.
-
-### Why is this important?
-
-If a user has unnecessary administrative privileges, compromising that account could give an attacker more control over the system.
-
-## 29. Check User Information
-
-Useful commands:
-
-```bash
-whoami
-```
-
-Displays the current username.
-
-```bash
-id
-```
-
-Displays user and group IDs.
-
-```bash
-groups
-```
-
-Displays group memberships.
-
-```bash
-getent passwd
-```
-
-Lists account information from the system's configured account databases.
-
-```bash
-getent group sudo
-```
-
-On Debian/Ubuntu, this displays members of the sudo group.
-
-On Arch Linux, administrative access is commonly managed through the `wheel` group, depending on the sudoers configuration.
-
-## 30. Review Important Account Files
-
-### /etc/passwd
-
-Contains account information.
-
-```bash
-cat /etc/passwd
-```
-
-It does not normally contain readable user passwords.
-
-### /etc/shadow
-
-Contains password hashes and related password-aging information.
-
-Access is restricted:
-
-```bash
-sudo less /etc/shadow
-```
-
-Do not copy real password hashes into classroom exercises or upload them to external services.
-
-### /etc/sudoers
-
-Controls sudo permissions.
-
-Always edit it using:
-
-```bash
-sudo visudo
-```
-
-This helps validate syntax before saving.
-
-### Security best practices
-
-- Give users only the permissions they need.
-- Avoid unnecessary administrator accounts.
-- Use strong authentication.
-- Restrict root login where appropriate.
-- Monitor privileged account activity.
-- Review sudo permissions regularly.
-
----
-
-# PART 8: Metasploit Framework
-
-## 31. What Is Metasploit?
+## 21. What Is Metasploit?
 
 Metasploit Framework is an open-source penetration-testing framework.
 
-It provides tools for security testing, vulnerability research and controlled validation.
+It helps security professionals organize and perform controlled security tests.
 
-It is widely used by penetration testers and security professionals.
+It includes modules for:
+
+- Service identification.
+- Information gathering.
+- Vulnerability validation.
+- Exploit research.
+- Payload handling.
+- Post-assessment activities.
 
 Official website:
 
@@ -926,64 +679,71 @@ Source code:
 
 https://github.com/rapid7/metasploit-framework
 
-### What can Metasploit do?
+### Is Metasploit a Vulnerability Scanner?
 
-- Identify and inspect modules.
-- Perform selected service checks.
-- Validate security weaknesses in authorized labs.
-- Support controlled penetration-testing workflows.
-- Organize assessment sessions and results.
+Not exactly.
 
-### Important
+Greenbone and Nessus are primarily vulnerability-scanning platforms.
 
-Metasploit is not a vulnerability scanner replacement.
+Metasploit is a broader penetration-testing framework that can help validate selected weaknesses in authorized environments.
 
-It is a broader framework that includes different types of modules.
+## 22. Metasploit Architecture
 
-Students must understand module behavior before running anything.
-
-## 32. Metasploit Module Types
+Metasploit organizes functionality into modules.
 
 | Module | Purpose |
 |---|---|
-| Auxiliary | Performs supporting tasks such as service discovery and information gathering |
+| Auxiliary | Supporting checks such as service identification |
 | Exploit | Attempts to take advantage of a vulnerability |
-| Payload | Defines the action or code executed after successful exploitation |
+| Payload | Defines what runs after a successful exploit |
 | Post | Performs post-exploitation activities |
 | Encoder | Transforms payload representation |
-| NOP | Provides no-operation instructions for certain exploit-development contexts |
+| NOP | Provides no-operation instructions for certain exploit-development uses |
 
-For this introductory session, focus on understanding module types and using a safe service-inspection module.
+### Important distinction
 
-Do not run exploit or post-exploitation modules as part of this exercise.
+An exploit and a payload are not the same thing.
 
-## 33. Install Metasploit
+- An exploit attempts to take advantage of a weakness.
+- A payload defines the action performed after successful exploitation.
 
-On Kali Linux, Metasploit is commonly available through the distribution's packages.
+For this session, students will inspect module information and use a non-exploit auxiliary service-identification module.
 
-Check installation:
+## 23. Installation
+
+### Kali Linux
+
+Metasploit is commonly available through Kali's package repositories.
+
+Check:
 
 ```bash
 msfconsole --version
 ```
 
-On Arch Linux, check the available package:
+### Arch Linux
+
+Check whether a package is available through your configured repositories:
 
 ```bash
 pacman -Ss metasploit
 ```
 
-If not available in configured repositories, follow the official Rapid7 installation documentation.
+If it is not available, use the official installation documentation rather than installing an untrusted copy.
 
-Avoid installing untrusted copies or scripts from random repositories.
+Official documentation:
 
-## 34. Start Metasploit
+https://docs.metasploit.com/
+
+**Instructor recommendation:** Use a dedicated Kali Linux VM for the Metasploit demonstration if installation on students' primary systems becomes a distraction.
+
+## 24. Start Metasploit
 
 ```bash
 msfconsole
 ```
 
-You will see a prompt similar to:
+You should see a prompt similar to:
 
 ```text
 msf6 >
@@ -1003,7 +763,7 @@ Displays help.
 version
 ```
 
-Displays the version.
+Displays the installed version.
 
 ```text
 search <keyword>
@@ -1021,7 +781,7 @@ Displays information about a module.
 show options
 ```
 
-Displays module options.
+Displays the module's configuration options.
 
 ```text
 back
@@ -1035,39 +795,35 @@ exit
 
 Closes Metasploit.
 
-## 35. Understand a Metasploit Module
+## 25. Understand a Module Before Using It
 
-Search for an SSH version-checking module:
+A security professional should never run a module without understanding its purpose.
+
+Before using any module, inspect:
+
+1. Module name.
+2. Module type.
+3. Description.
+4. Required options.
+5. Target requirements.
+6. Expected output.
+7. Whether the module performs intrusive actions.
+
+For example, search for an SSH version-checking module:
 
 ```text
 search ssh_version
 ```
 
-The purpose of this search is to find modules related to SSH service identification.
-
-A module's documentation can be inspected using:
+Inspect its documentation:
 
 ```text
 info auxiliary/scanner/ssh/ssh_version
 ```
 
-The module is intended to identify SSH service information, not exploit the service.
+This module is designed to identify SSH service information rather than exploit the service.
 
-### Important module concepts
-
-Before using any module, students should inspect:
-
-- Module name.
-- Module type.
-- Description.
-- Required options.
-- Target requirements.
-- Expected output.
-- Whether it performs intrusive actions.
-
-Never assume a module is safe merely because it appears in a search result.
-
-## 36. Safe Metasploit Practical: SSH Version Identification
+## 26. Practical: SSH Service Identification
 
 Use only the isolated classroom target.
 
@@ -1077,7 +833,7 @@ Start Metasploit:
 msfconsole
 ```
 
-Select the SSH version scanner:
+Select the auxiliary module:
 
 ```text
 use auxiliary/scanner/ssh/ssh_version
@@ -1089,97 +845,104 @@ Inspect its options:
 show options
 ```
 
-Set the authorized target:
+Set the target IP:
 
 ```text
 set RHOSTS 192.168.56.105
 ```
 
-Run the service identification check:
+Replace the example address with your assigned lab target.
+
+Run:
 
 ```text
 run
 ```
 
-The output may include:
+The output may identify:
 
-- Target address.
+- Target IP.
 - SSH service information.
-- Detected software banner.
+- Service banner or version information.
 
-Actual output depends on the SSH server.
-
-Return to the main console:
-
-```text
-back
-```
+The exact result depends on the target.
 
 ### What did we learn?
 
-Metasploit can help perform service-related checks within a larger assessment workflow.
+Metasploit can perform service-related checks as part of a larger assessment.
 
-We should still verify the detected software version and configuration using reliable evidence.
+The detected information should still be compared with other evidence, such as the target's package information and vendor documentation.
 
 ### Safety boundary
 
-This practical is limited to service identification on the isolated classroom server.
+This practical uses an auxiliary service-identification module only.
 
-Do not select exploit, payload or post-exploitation modules for this exercise.
-
----
-
-# PART 9: Understanding System Security Weaknesses
-
-## 37. Common System-Level Weaknesses
-
-| Weakness | Example | Security improvement |
-|---|---|---|
-| Weak passwords | Predictable credentials | Use strong unique passwords |
-| Excessive privileges | Standard users have admin access | Apply least privilege |
-| Outdated software | Unsupported operating system | Apply security updates |
-| Insecure remote access | Unrestricted SSH access | Restrict access and strengthen authentication |
-| Poor file permissions | Sensitive files readable by everyone | Apply appropriate permissions |
-| Unused accounts | Old employee accounts remain active | Disable unnecessary accounts |
-| Missing MFA | Administrative account uses password only | Enable MFA where supported |
-| Weak password storage | Fast unsalted hashes | Use Argon2id, bcrypt or scrypt |
-
-## 38. What Is the Principle of Least Privilege?
-
-The principle of least privilege means that users and applications should receive only the permissions necessary to perform their assigned tasks.
-
-### Example
-
-A student account should not have permission to:
-
-- Install system-wide packages.
-- Modify system security settings.
-- Delete other users' files.
-- Change administrator passwords.
-
-A teacher account may have additional permissions, but should not automatically receive full system administration privileges.
-
-### Why is least privilege important?
-
-If an account is compromised, the damage is limited by the permissions available to that account.
+Do not select exploit, payload or post-exploitation modules during this introductory exercise.
 
 ---
 
-# PART 10: Complete Practical Assessment
+# PART 7: Reviewing Remote Access Security
 
-## 39. Practical Scenario: Audit a Linux System
+## 27. Why Is Remote Access Important?
+
+Organizations use remote-access services to manage systems from other locations.
+
+Examples include:
+
+- SSH on Linux.
+- Remote Desktop Protocol (RDP) on Windows.
+- Remote management services.
+- VPN-based administrative access.
+
+If remote access is poorly configured, an organization may expose important systems to unauthorized users.
+
+## 28. Inspect SSH Security Settings
+
+On the Ubuntu target:
+
+```bash
+sudo sshd -T | grep -E 'permitrootlogin|passwordauthentication|pubkeyauthentication'
+```
+
+This displays selected effective SSH settings.
+
+Important settings include:
+
+| Setting | Purpose |
+|---|---|
+| `PermitRootLogin` | Controls direct root login |
+| `PasswordAuthentication` | Controls password-based SSH authentication |
+| `PubkeyAuthentication` | Controls public-key authentication |
+| `AllowUsers` | Restricts which users can log in |
+| `MaxAuthTries` | Limits authentication attempts per connection |
+
+### What should an administrator consider?
+
+- Use strong authentication.
+- Prefer public-key authentication where appropriate.
+- Restrict administrative access.
+- Disable unnecessary remote services.
+- Keep the SSH server updated.
+- Monitor failed login attempts.
+- Use MFA where supported by the access architecture.
+
+Do not change SSH authentication settings during the exercise. A careless change can lock administrators out of a server.
+
+---
+
+# PART 8: Complete Practical Assessment
+
+## 29. Practical: System Security Audit
 
 ### Scenario
 
 You are a junior security analyst.
 
-Your instructor provides an Ubuntu Server in an isolated classroom network.
+Your instructor provides an Ubuntu Server inside an isolated classroom network.
 
-Your task is to examine its authentication and privilege configuration.
+Your responsibility is to investigate its account security, administrative access and remote-access configuration.
 
-You must not attempt unauthorized access or change system security settings without instructor approval.
-
-### Task 1: Identify the current user
+### Task 1: Identify the current account
 
 ```bash
 whoami
@@ -1193,34 +956,15 @@ Record:
 - User ID.
 - Group memberships.
 
-### Task 2: Review sudo privileges
+### Task 2: Review administrative access
 
 ```bash
 sudo -l
 ```
 
-Identify which administrative operations are permitted.
+Record which administrative commands are permitted.
 
-### Task 3: Inspect account information
-
-```bash
-getent passwd
-```
-
-Identify the accounts that are intended for human users and distinguish them from service accounts.
-
-Do not assume every system account is unnecessary.
-
-### Task 4: Review sensitive file permissions
-
-```bash
-ls -l /etc/passwd
-ls -l /etc/shadow
-```
-
-Explain why their permissions should differ.
-
-### Task 5: Inspect SSH configuration
+### Task 3: Inspect SSH configuration
 
 ```bash
 sudo sshd -T | grep -E 'permitrootlogin|passwordauthentication|pubkeyauthentication'
@@ -1228,162 +972,223 @@ sudo sshd -T | grep -E 'permitrootlogin|passwordauthentication|pubkeyauthenticat
 
 Record the effective settings.
 
-### Task 6: Generate a sample password hash
+### Task 4: Generate a classroom password hash
 
 ```bash
-echo -n "CyberLab123" | sha256sum
+printf '%s' 'CyberLab123' | sha256sum
 ```
 
-Copy the resulting hash into a test file.
+Copy the generated hash into a file named `hashes.txt`.
 
-Use the instructor-provided wordlist with John the Ripper.
+### Task 5: Audit using John the Ripper
 
-### Task 7: Compare John and Hashcat
+Use the instructor-provided wordlist:
 
-Use the same sample hash and wordlist.
+```bash
+john --format=Raw-SHA256 --wordlist=wordlist.txt hashes.txt
+```
 
-Record:
+Display the result:
 
-- Hash format.
-- Tool used.
-- Whether the candidate matched.
-- What the result tells you.
+```bash
+john --show --format=Raw-SHA256 hashes.txt
+```
 
-### Task 8: Metasploit service inspection
+### Task 6: Audit using Hashcat
 
-Use the SSH version-identification module against the isolated lab server.
+Use the same hash and wordlist:
 
-Record the service information.
+```bash
+hashcat -m 1400 -a 0 hashes.txt wordlist.txt
+```
 
-### Task 9: Prepare a security report
+Compare the results.
 
-Your report must include:
+### Task 7: Inspect Metasploit module information
 
-1. System information.
-2. User and group observations.
-3. Sudo permission observations.
-4. SSH configuration.
+Search:
+
+```text
+search ssh_version
+```
+
+Read the module description and identify its purpose.
+
+### Task 8: Perform service identification
+
+Use the SSH version-identification auxiliary module against the isolated target.
+
+Record the output.
+
+### Task 9: Prepare findings
+
+| Area | Observation | Recommendation |
+|---|---|---|
+| Account security | | |
+| Administrative access | | |
+| SSH configuration | | |
+| Password audit | | |
+| Service information | | |
+
+### Task 10: Prepare a report
+
+Your report must contain:
+
+1. Assessment overview.
+2. Target information.
+3. Tools used.
+4. User and privilege observations.
 5. Password-auditing results.
-6. Exposed service information.
-7. Potential security concerns.
-8. Recommended remediation.
+6. SSH configuration observations.
+7. Evidence.
+8. Security implications.
+9. Recommended remediation.
+
+Do not report a weakness as confirmed unless the evidence supports it.
 
 ---
 
-# PART 11: Assessment Questions
+# PART 9: Assessment Questions
 
 ## Theory Questions
 
 1. What is system hacking?
-2. What is authentication?
-3. What is authorization?
-4. Explain multi-factor authentication.
-5. What is password hashing?
-6. What is a salt?
+2. What is the difference between authentication and authorization?
+3. What is privilege escalation?
+4. Explain vertical and horizontal privilege escalation.
+5. What is the principle of least privilege?
+6. What is password auditing?
 7. Why should passwords not be stored in plaintext?
-8. Why is SHA-256 alone not recommended for password storage?
-9. What is the difference between hashing and encryption?
+8. What is the purpose of a salt?
+9. Why is SHA-256 alone not recommended for password storage?
 10. What is John the Ripper?
 11. What is Hashcat?
 12. What is the difference between John and Hashcat?
-13. What is privilege escalation?
-14. What is the principle of least privilege?
-15. What is the purpose of sudo?
-16. What information is stored in `/etc/passwd`?
-17. What information is stored in `/etc/shadow`?
-18. What is Metasploit?
-19. Name the main Metasploit module types.
-20. What is the difference between a vulnerability scanner and Metasploit?
+13. What is Metasploit Framework?
+14. What are auxiliary modules?
+15. What is the difference between an exploit and a payload?
+16. What is SSH?
+17. Why is public-key authentication useful?
+18. Why should administrative access be restricted?
+19. Does a successful password audit prove that every account is weak?
+20. Why must a security analyst verify findings?
 
 ## Practical Questions
 
-1. Generate a SHA-256 hash for a sample password.
-2. Use John the Ripper to audit the sample hash.
-3. Use Hashcat to audit the same hash.
-4. Identify the current Linux user and groups.
-5. Inspect sudo privileges.
-6. Review SSH security settings.
-7. Identify the purpose of an auxiliary Metasploit module.
-8. Prepare a short system-security assessment report.
+1. Identify the current Linux user and its groups.
+2. Inspect the user's sudo permissions.
+3. Review selected SSH security settings.
+4. Generate a sample SHA-256 hash.
+5. Audit the sample hash using John the Ripper.
+6. Audit the same hash using Hashcat.
+7. Identify an SSH version-checking module in Metasploit.
+8. Explain what the module does.
+9. Prepare a short system-security assessment report.
 
 ---
 
-# PART 12: Homework
+# PART 10: Homework
 
 ## Homework 1: Research
 
-Explain these terms:
+Explain the following:
 
 - Authentication.
 - Authorization.
-- MFA.
-- Password hashing.
+- Privilege escalation.
+- Least privilege.
+- Password auditing.
 - Salt.
 - Argon2id.
 - bcrypt.
 - John the Ripper.
 - Hashcat.
 - Metasploit.
-- Privilege escalation.
-- Least privilege.
+- Auxiliary module.
+- Exploit.
+- Payload.
 
-## Homework 2: Security Comparison
+## Homework 2: Password Security Comparison
 
-Prepare a comparison table for:
+Compare the following password-storage approaches:
 
-| Topic | What to explain |
+| Approach | Security consideration |
 |---|---|
-| Authentication | How a system verifies identity |
-| Authorization | How permissions are determined |
-| Password hashing | How password verification works |
-| MFA | Why multiple factors improve security |
-| Privilege management | How access is controlled |
+| Plaintext | Passwords are directly readable |
+| SHA-256 alone | Too fast for secure password storage |
+| SHA-256 with salt | Still not a dedicated password-hashing design |
+| bcrypt | Designed for password hashing |
+| Argon2id | Modern memory-hard password hashing |
 
-## Homework 3: Security Report
+Explain why modern applications should use a dedicated password-hashing algorithm.
 
-Prepare a report containing five system-security observations from the classroom lab.
+## Homework 3: System Security Report
+
+Prepare a report containing five observations from the classroom system.
 
 For every observation, include:
 
 1. Evidence.
 2. Possible impact.
-3. Severity or priority.
+3. Priority.
 4. Recommended remediation.
-
-Do not report assumptions as confirmed vulnerabilities.
 
 ---
 
-# PART 13: Instructor Notes
+# PART 11: Instructor Notes
 
 ## Suggested Session Timing
 
 | Activity | Duration |
 |---|---:|
-| Introduction to system hacking | 15 minutes |
-| Authentication and authorization | 20 minutes |
-| Password security and hashing | 30 minutes |
+| System hacking introduction | 15 minutes |
+| Authentication and privilege concepts | 25 minutes |
+| Password security revision | 20 minutes |
 | John the Ripper practical | 25 minutes |
-| Hashcat demonstration | 20 minutes |
-| Privileges and Linux security | 30 minutes |
-| Metasploit introduction and practical | 30 minutes |
-| Complete assessment and recap | 30 minutes |
+| Hashcat practical | 20 minutes |
+| Linux account and SSH audit | 25 minutes |
+| Metasploit introduction and demonstration | 30 minutes |
+| Final assessment and report | 30 minutes |
 
 ## Teaching Advice
 
-Do not teach password auditing as simply a method for recovering passwords.
+Do not present system hacking as simply gaining access to a computer.
 
-Explain the underlying security problem:
+Explain the security concepts behind every activity.
 
-- Why do weak passwords exist?
-- Why should password hashes be salted?
-- Why are slow password-hashing algorithms important?
-- Why should administrative privileges be restricted?
-- Why does MFA reduce the impact of stolen credentials?
+Ask students:
 
-For Metasploit, explain module architecture and demonstrate the service-identification workflow before introducing more advanced concepts.
+1. How does the system identify a user?
+2. How does it decide what that user can access?
+3. Why are weak passwords dangerous?
+4. Why is password hashing necessary?
+5. What happens when a normal user has unnecessary administrative privileges?
+6. How can remote access be secured?
+7. What does Metasploit actually do in this practical?
 
-The goal is to teach students how systems are protected, how weaknesses are evaluated and how security can be improved.
+The objective is to understand system access, identify weaknesses and recommend appropriate security improvements.
+
+---
+
+# Session Summary
+
+In this session, we learned:
+
+- System access and authentication.
+- Authentication vs authorization.
+- Vertical and horizontal privilege escalation.
+- Password auditing.
+- John the Ripper.
+- Hashcat.
+- Linux administrative access review.
+- SSH security settings.
+- Metasploit module architecture.
+- Safe service identification.
+- System-hardening recommendations.
+
+The most important lesson:
+
+> Getting access is only one part of a security assessment. Understanding the permissions, limitations and risks associated with that access is what makes the assessment useful.
 
 ---
 
@@ -1407,8 +1212,8 @@ Tools planned:
 - YARA.
 - Ghidra.
 - VirusTotal.
-- Autopsy (for selected forensic exercises).
+- Autopsy for selected forensic exercises.
 
 Practical environment:
 
-Use harmless training samples, instructor-created files and approved malware-analysis datasets. Do not download or execute live malware on student computers.
+Use harmless training samples, instructor-created files and approved malware-analysis datasets. Never download or execute live malware on student computers.
