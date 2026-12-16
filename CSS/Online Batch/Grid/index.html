@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      /* .container{
+        display: grid;
+        height: 500px;
+        grid-template-rows: 200px 100px;
+        grid-template-rows: 2fr 1fr;
+        grid-template-rows: repeat(2,2fr);
+        grid-template-columns: 200px 150px 100px;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        border: 1px solid;
+      }
+      .box{
+        border: 1px solid;
+      } */
+       div{
+        height: 100px;
+        width: 100px;
+        border-radius: 50%;
+        background-color: #000;
+        animation: move 0.3s linear infinite;
+       }
+       div:hover{
+        /* stoping animation  */
+        animation-play-state: paused;
+       }
+       @keyframes move{
+        0% {
+          transform: translate(0px,0px);
+        }
+        20%{
+          background-color: gray;
+          transform: translate(200px, 0px);
+        }
+        50%{
+          background-color: red;
+          transform: translate(200px, 200px);
+        }
+        75%{
+          background-color: orange;
+          transform: translate(0px,200px);
+        }
+        100% {
+          background-color: wheat;
+          transform: translate(0px,0px);
+        }
+       }
+
+    </style>
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- <div class="container">
+      <div class="box">1</div>
+      <div class="box">2</div>
+      <div class="box">3</div>
+      <div class="box">4</div>
+      <div class="box">5</div>
+      <div class="box">6</div>
+    </div> -->
+    <div></div>
+  </body>
+</html>
