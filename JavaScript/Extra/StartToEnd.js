@@ -148,3 +148,108 @@
 //     break;
 // }
 
+// Ternary Operator
+// const first = 3<4? "It is true":"It is false";
+// console.log(first)
+
+// Logical AND (&&) and OR (||) operators
+// And (&&) - both conditions must be true
+// Or (||) - at least one condition must be true
+
+// if(3>4 && 6>5){
+//   console.log("Hello World");
+// }
+
+// if(3>4 || 6>5){
+//   console.log("Hello World");
+// }
+// if(3!=4){
+//   console.log("Hello world")
+// }
+
+// Objects
+// const obj = {
+//   name: 'Batman',
+//   age: 23,
+//   isStudent: true,
+//   address: {
+//     city: 'Gotham',
+//     state: 'NY',
+//   },
+// };
+// console.log(obj)
+// console.log(obj.address.city)
+// obj.lastName = "Wayne";
+// console.log(obj)
+// obj.age = 24;
+// console.log(obj)
+// delete obj.age;
+// console.log(obj)
+
+// Object Methods
+// Object.keys() - returns an array of the object's keys
+// Object.values() - returns an array of the object's values
+// Object.entries() - returns an array of the object's key-value pairs
+// Object.assign() - copies the properties from one or more source objects to a target object
+// Object.create() - creates a new object with the specified prototype object and properties
+// Object.defineProperty() - defines a new property directly on an object, or modifies an existing property on an object, and returns the object
+// Object.defineProperties() - defines new or modifies existing properties directly on an object, returning the object
+// Object.freeze() - freezes an object: other code can't delete or change any properties
+// Object.seal() - seals an object, preventing new properties from being added to it and marking all existing properties as non-configurable
+// Object.preventExtensions() - prevents new properties from ever being added to an object
+// Object.isFrozen() - determines whether an object was frozen
+// Object.isSealed() - determines if an object is sealed
+// Object.isExtensible() - determines if an object is extensible (whether it can have new properties added to it)
+// Object.getPrototypeOf() - returns the prototype (i.e., the value of the internal [[Prototype]] property) of the specified object
+// Object.setPrototypeOf() - sets the prototype (i.e., the internal [[Prototype]] property) of a specified object to another object or null
+// Object.hasOwnProperty() - returns a boolean indicating whether the object has the specified property as its own property (as opposed to being inherited from another object)
+// Object.propertyIsEnumerable() - returns a boolean indicating whether the specified property is enumerable
+// Object.toLocaleString() - returns a string representing the object. This method is meant to be overridden by derived objects for locale-specific purposes
+// Object.toString() - returns a string representing the object
+// Object.valueOf() - returns the primitive value of the specified object
+
+// console.log(Object.keys(obj));
+// console.log(Object.values(obj));
+// console.log(Object.entries(obj));
+// console.log(Object.assign({}, obj));
+// console.log(Object.create(obj));
+// console.log(Object.defineProperty(obj, 'name', { value: 'Batman' }));
+// console.log(Object.defineProperties(obj, { name: { value: 'Batman' } }));
+// console.log(Object.freeze(obj));
+// console.log(Object.seal(obj));
+// console.log(Object.preventExtensions(obj));
+// console.log(Object.isFrozen(obj));
+// console.log(Object.isSealed(obj));
+// console.log(Object.isExtensible(obj));
+// console.log(Object.getPrototypeOf(obj));
+// console.log(Object.setPrototypeOf(obj, {}));
+// console.log(obj.hasOwnProperty('name'));
+// console.log(obj.propertyIsEnumerable('name'));
+// console.log(obj.toLocaleString());
+// console.log(obj.toString());
+// console.log(obj.valueOf());
+
+// Arrays
+// const arr = [1, 2, 3, 4, 5, 6, 7, 'Hello', true, 3 > 4, null, NaN];
+//array store address
+// console.log(arr);
+// console.log(arr.length);
+// for (let i = 0; i < arr.length; i++) {
+//   console.log(arr[i]);
+// }
+// const arr2 = [1, 2, 3, 4, 5, 6, 7, 'Hello', true, 3 > 4, null, NaN];
+// console.log(arr == arr2)
+
+// let arr3 = arr
+// arr3[2] = "Hyy"
+// console.log(arr == arr3)
+// console.log(arr)
+// console.log(arr3)
+// arr.push('String');
+// console.log(arr);
+// arr.pop()
+// console.log(arr)
+// arr.unshift("First")
+// console.log(arr)
+// arr.shift()
+// console.log(arr)
