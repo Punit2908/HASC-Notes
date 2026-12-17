@@ -1,8 +1,24 @@
-a = int(input("a"))
-b = int(input("b"))
-c = int(input("c"))
+# a = int(input("a: Enter a day from 1-7:"))
 
-ls = [a,b,c]
-
-res = [[i,j,k] for i in range(a+1) for j in range(b+1) for k in range(c+1) if i+j+k != 0]
-print(res)
+# match a:
+#   case 1:
+#     print("Monday")
+#   case 2:
+#     print("Tuesday")
+#   case 3:
+#     print("Wednesday")
+#   case 4:
+#     print("Thursday")
+#   case 5:
+#     print("Friday")
+#   case 6:
+#     print("Saturday")
+#   case 7:
+#     print("Sunday")
+#   case _:
+#     print("Invalid day")
+arr = [1, 2, 3, 4, 5]
+for i in arr:
+  if i==4:
+    continue
+  print(i)
