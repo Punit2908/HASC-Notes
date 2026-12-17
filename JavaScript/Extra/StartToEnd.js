@@ -253,3 +253,47 @@
 // console.log(arr)
 // arr.shift()
 // console.log(arr)
+
+// array methods
+// push, pop, shift, unshift, splice, slice, concat, join, split, reverse, sort, filter, map, forEach, reduce, find, findIndex, some, every, includes, indexOf, lastIndexOf, length, toString, valueOf, toLocaleString
+
+let arr = [1, 2, 3, 4, 5, 6];
+
+// const ans = arr.forEach((item, index, array) => {
+//   console.log(index, item * 2, array);
+//   // return 1;
+// });
+
+// console.log(ans);
+
+// map -> returns array
+const ans = arr.map((el, idx, array) => {
+  // console.log(idx, el * 2, array);
+  return el * 2;
+});
+// const ans = arr.map((el) => el * 2);
+// console.log("Map result:", ans);
+
+const filter = arr.filter((el) => el != 2);
+// console.log("Filter result:", filter);
+
+let find = arr.find((el) => el == 3);
+// console.log("Find result:", find);
+// find = 4;
+// console.log(arr)
+
+let findIndex = arr.findIndex((el) => el == 3);
+// console.log("Find index result:", findIndex);
+
+// some -> ek bhi true to true return karta hai
+let some = arr.some((el) => el == 1);
+// console.log('Some result:', some);
+
+// every -> ek bhi false to false return karta hai
+let every = arr.every((el) => el > 2);
+// console.log('Every result:', every);
+
+let sum = arr.reduce((mul, el) => {
+  return mul * el;
+}, 1);
+console.log('Sum result:', sum);
