@@ -151,3 +151,44 @@ function isPalindrome(str) {
 // let num = 110
 // let num1 = num + ""
 // console.log(typeof num1)
+
+function gcd(a, b) {
+  while (b !== 0) {
+    let temp = b;
+    b = a % b;
+    a = temp;
+  }
+  return a;
+}
+// console.log(gcd(20, 18));
+// time complexity -> O(log(min(a,b)))
+// space complexity -> O(1)
+
+function lcm(a, b) {
+  return (a * b) / gcd(a, b);
+}
+// console.log(lcm(12, 18));
+// time complexity -> O(log(min(a,b)))
+// space complexity -> O(1)
+
+//Longest comman prefix
+function longestCommonPrefix(arr) {
+  let ans = '';
+  let word = arr[0];
+  let i = 0;
+  while (i < word.length) {
+    let letter = word[i];
+    if (letter == undefined) {
+      return ans;
+    }
+    for (let j = 1; j < arr.length; j++) {
+      if (arr[j][i] != letter) {
+        return ans;
+      }
+    }
+    ans += letter;
+    i++;
+  }
+  return ans;
+}
+console.log(longestCommonPrefix(['Subham', 'Sujal', 'Suman']));
