@@ -57,4 +57,40 @@
 // let a = -1/0;
 // console.log(a, typeof a)
 
+// Maths in js
+// console.log(Math.PI)
+// Math.PI = 2;
+// console.log(Math.PI)
 
+// console.log(Math.max(1,2,3,4,5))
+// console.log(Math.min(1,2,3,4,5))
+// let str = "Mayank"
+// console.log(...str)
+// let arr = [1,2,3,4,5,6,7,8]
+// console.log(Math.max(...arr))
+
+// console.log(Math.pow(2,3))
+// console.log(Math.sqrt(16))
+
+// console.log(Math.floor(-3.8))
+//Math floor hamesha choti value dega
+//Math ceil hamesha badi value dega
+// console.log(Math.ceil(-3.2))
+
+//Math round
+// console.log(Math.round(3.5))
+// console.log(Math.round(3.4))
+// console.log(Math.round(3.6))
+// console.log(Math.round(-3.5))
+// console.log(Math.round(-3.4))
+// console.log(Math.round(-3.6))
+
+//Math random
+// console.log(Math.floor(Math.random()*10))  //0-9
+// console.log(Math.ceil(Math.random()*10))  //1-10
+//10-15
+// console.log(Math.floor(Math.random()*6)+10)
+// console.log(Math.ceil(Math.random()*6)+9)
+// console.log(Math.round(Math.random()*5)+10)
+
+//17-23
