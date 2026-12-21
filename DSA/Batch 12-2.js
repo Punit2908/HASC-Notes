@@ -1,4 +1,4 @@
-//Basic dsa -> data structure and algorithms
+//Basic dsa -> data stucture and algorithms
 // Array, sets, maps, linked list, stacks, queues, trees, graphs, vectors
 //time complexity, space complexity
 // time complexity -> loops and functions (recursion) -> O(1), O(log n) ,O(n), O(n^2), O(n^3), O(2^n), O(n!)
@@ -191,4 +191,63 @@ function longestCommonPrefix(arr) {
   }
   return ans;
 }
-console.log(longestCommonPrefix(['Subham', 'Sujal', 'Suman']));
+// console.log(longestCommonPrefix(['Subham', 'Sujal', 'Suman']));
+
+//isomorphic strings
+function isIsomorphic(s, t) {
+  if (s.length !== t.length) {
+    return false;
+  }
+  let diff = s.charCodeAt(0) - t.charCodeAt(0);
+  for (let i = 1; i < s.length; i++) {
+    if (s.charCodeAt(i) - t.charCodeAt(i) !== diff) {
+      return false;
+    }
+  }
+  return true;
+}
+// console.log(isIsomorphic('ehh', 'add'));
+
+// Rotate a string by k to left
+function rotateString(s, k) {
+  let ans = '';
+  for (let i = k; i < s.length; i++) {
+    ans += s[i];
+  }
+  for (let i = 0; i < k; i++) {
+    ans += s[i];
+  }
+  return ans;
+}
+// console.log(rotateString('abcdefg', 2));
+function rotateStringRight(s ,k){
+  let ans = "";
+  for(let i = s.length - k; i < s.length; i++){
+    ans += s[i];
+  }
+  for(let i = 0; i < s.length - k; i++){
+    ans += s[i];
+  }
+  return ans;
+}
+// console.log(rotateStringRight('abcdefg', 2));
+
+// AnaragramString 
+function isAnagram(s, t){
+  if(s.length !== t.length){
+    return false;
+  }
+  // let freq = {};
+  // for(let i = 0; i < s.length; i++){
+  //   freq[s[i]] = (freq[s[i]] || 0) + 1;
+  // }
+  // for(let i = 0; i < t.length; i++){
+  //   if(!freq[t[i]]){
+  //     return false;
+  //   }
+  //   freq[t[i]]--;
+  // }
+  // return true;
+  return s.split('').sort().join('') === t.split('').sort().join('');
+}
+// console.log(isAnagram('anagram', 'nagaram'));
