@@ -1,4 +1,4 @@
-//  var, let, const
+//  var, let, const -> keywords
 // var a = 10;
 // console.log(a);
 // a = 20;

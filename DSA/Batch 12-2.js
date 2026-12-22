@@ -220,21 +220,21 @@ function rotateString(s, k) {
   return ans;
 }
 // console.log(rotateString('abcdefg', 2));
-function rotateStringRight(s ,k){
-  let ans = "";
-  for(let i = s.length - k; i < s.length; i++){
+function rotateStringRight(s, k) {
+  let ans = '';
+  for (let i = s.length - k; i < s.length; i++) {
     ans += s[i];
   }
-  for(let i = 0; i < s.length - k; i++){
+  for (let i = 0; i < s.length - k; i++) {
     ans += s[i];
   }
   return ans;
 }
 // console.log(rotateStringRight('abcdefg', 2));
 
-// AnaragramString 
-function isAnagram(s, t){
-  if(s.length !== t.length){
+// AnaragramString
+function isAnagram(s, t) {
+  if (s.length !== t.length) {
     return false;
   }
   // let freq = {};
@@ -251,3 +251,51 @@ function isAnagram(s, t){
   return s.split('').sort().join('') === t.split('').sort().join('');
 }
 // console.log(isAnagram('anagram', 'nagaram'));
+
+// linear search
+function linearSearch(arr, target) {
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] === target) {
+      return { index: i, value: arr[i] };
+    }
+  }
+  return 'Element not found';
+}
+// console.log(linearSearch([1, 2, 3, 4, 5], 6));
+
+// [1,2,4,1,1,1,3,4,1,1,3]
+//Max consicutive ones
+function maxOnes(arr) {
+  let count = 0,
+    max = 0;
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] == 1) {
+      count++;
+      max = Math.max(count, max);
+    } else {
+      count = 0;
+    }
+  }
+  return max;
+}
+// console.log(maxOnes([1,2,4,1,1,1,3,4,1,1,3]))
+
+//Move all zeroes to end
+function moveZeroesToEnd(arr) {
+  let j = 1;
+  for (let i = 0; i < arr.length; i++) {
+    if (j > arr.length - 1) {
+      return arr;
+    }
+    if (arr[i] == 0) {
+      if (arr[j] != 0) {
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      } else {
+        i--;
+      }
+    }
+    j++;
+  }
+  return arr;
+}
+console.log(moveZeroesToEnd([1, 2, 0, 0, 2, 3, 0, 0, 3]));

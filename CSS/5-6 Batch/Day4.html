@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      .box {
+        width: 100px;
+        height: 100px;
+        background-color: red;
+        margin: 10px;
+        transition: all 0.3s ease;
+      }
+      .one:hover {
+        background-color: blue;
+        cursor: pointer;
+        transform: translate(10px,-10px);
+      }
+      .two:hover{
+        background-color: green;
+        cursor: pointer;
+        transform: rotate(30deg);
+      }
+      .three:hover{
+        background-color: yellow;
+        cursor: pointer;
+        transform: scale(1.5);
+      }
+      .four:hover{
+        background-color: purple;
+        cursor: pointer;
+        transform: skewY(-30deg);
+      }
+      .five:hover{
+        background-color: lightcoral;
+        cursor: pointer;
+        transform: translate(20px,20px) rotate(45deg) scale(1.2);
+      }
+      button{
+        border: none;
+        background-color: black;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-size: 1.4em;
+        font-weight: bold;
+      }
+      button:active{
+        background-color: lightblue;
+      }
+    </style>
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="box one">1</div>
+      <div class="box two">2</div>
+      <div class="box three">3</div>
+      <div class="box four">4</div>
+      <div class="box five">5</div>
+    </div>
+    <button>Click me</button>
+  </body>
+</html>
