@@ -29,7 +29,6 @@
 // console.log(str.slice(1, 5));
 // console.log(str.split("a"));
 
-
 // let str = "Hello I am Mayank";
 // let str2 = "Hello I am Mayank";
 // console.log(str+" "+str2)

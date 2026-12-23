@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background-color: black;
+      }
+      div {
+        /* background-color: white; */
+        /* background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQH3YxIOmUXwO-OSogGqkYVANuBTrbq3vk_DsFFrxGFIg&s=10') no-repeat center center/cover; */
+        /* background: url("./image.png") no-repeat center center/cover; */
+        /* background: linear-gradient(45deg,red, green, blue, yellow); */
+        /* background: linear-gradient(to top right, red, blue, pink 50%, yellow 90%); */
+        background: radial-gradient(ellipse at top right, red, blue, pink, yellow);
+        /* width: 100px; */
+        height: 600px;
+      }
+      p{
+        height: 100px;
+        width: 100px;
+        background-color: lightcyan;
+        animation: move 5s infinite linear;
+      }
+      @keyframes move{
+        0%{
+          transform: translate(0px,0px) rotate(0deg);
+          background-color: lightblue;
+        }
+        20%{
+          transform: translate(100px,50px) rotate(90deg);
+          background-color: lightcoral;
+        }
+        40%{
+          transform: translate(200px,100px) rotate(180deg);
+          background-color: lightgreen;
+        }
+        60%{
+          transform: translate(300px,150px) rotate(270deg);
+          background-color: lightyellow;
+        }
+        80%{
+          transform: translate(400px,200px) rotate(360deg);
+          background-color: lightpink;
+        }
+        100%{
+          transform: translate(500px,250px) rotate(360deg);
+          background-color: lightgray;
+        }
+
+      }
+    </style>
+    <title>Document</title>
+  </head>
+  <body>
+    <div>
+      <p>hello</p>
+    </div>
+
+  </body>
+</html>
