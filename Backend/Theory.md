@@ -2625,3 +2625,7 @@ Axios exposes the parsed response body through `response.data`, while Fetch requ
 | 403              | Forbidden                            |
 | 404              | Not Found                            |
 | 500              | Internal Server Error                |
+
+---
+
+## Lecture 2

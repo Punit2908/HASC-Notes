@@ -63,3 +63,35 @@
 // // let str = Number(a);
 // let str = parseInt(a)
 // console.log(str, typeof str);
+
+// number to string
+// let a = 123;
+// let str = String(a);
+// console.log(str, typeof str);
+
+// Strings
+const str = 'I am Sumit';
+// I am Sumit
+// 0123456789
+console.log(str[7]);
+console.log(str.length);
+
+// methods on string
+console.log(str.toUpperCase());
+console.log(str.toLowerCase());
+console.log(str.at(7));
+console.log(str.charAt(7));
+console.log(str.charCodeAt(0));
+console.log(str.concat(' I am a student in cywda'));
+console.log(str.startsWith('I am'));
+console.log(str.endsWith('sumit')); // s small hai toh false dega
+console.log(str.indexOf('Sumit'));
+console.log(str.lastIndexOf('m'));
+console.log(str.repeat(3));
+// console.log(str.replace("Sumit","Sahil"))
+console.log(str.replace('m', 'h'));
+console.log(str.replaceAll('m', 'h'));
+console.log(str.includes('Sumit'));
+console.log(str.slice(4,8))
+console.log(str.trim())
+console.log(str.split(""))
