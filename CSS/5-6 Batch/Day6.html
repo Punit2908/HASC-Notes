@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    .container{
+      display: flex;
+      height: 300px;
+      border: 1px solid;
+      /* flex-direction: column-reverse; */
+      /* column-gap: 10px; */
+      /* row-gap: 10px; */
+      /* justify-content: space-between; */
+      /* justify-content: space-around; */
+      /* justify-content: space-evenly; */
+      justify-content: center; 
+      align-items: center;
+      gap: 10px;
+    }
+    .box{
+      /* flex-shrink: 0; Shrink hona band kardega aur agar 1 kruga duabara suru ho jayega */
+      /* flex-grow: 1; agar 1 hoga toh puri width cover krege */
+      width: 100px;
+      height: 100px;
+      background-color: red;
+      border: 1px solid;
+      font-size: 20px;
+      color: white;
+    }
+    /* .three{
+      order: -1;
+    }
+    .four{
+      order: -2;
+    } */
+     /* .one{
+      align-self: start;
+      justify-self: start;
+     } */
+  </style>
+  <title>Document</title>
+</head>
+<body>
+  <div class="container">
+    <div class="box one">1</div>
+    <div class="box two">2</div>
+    <div class="box three">3</div>
+    <div class="box four">4</div>
+    <div class="box five">5</div>
+  </div>
+</body>
+</html>
