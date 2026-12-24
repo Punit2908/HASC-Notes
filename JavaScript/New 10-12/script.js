@@ -70,28 +70,51 @@
 // console.log(str, typeof str);
 
 // Strings
-const str = 'I am Sumit';
-// I am Sumit
-// 0123456789
-console.log(str[7]);
-console.log(str.length);
+// const str = 'I am Sumit';
+// // I am Sumit
+// // 0123456789
+// console.log(str[7]);
+// console.log(str.length);
 
-// methods on string
-console.log(str.toUpperCase());
-console.log(str.toLowerCase());
-console.log(str.at(7));
-console.log(str.charAt(7));
-console.log(str.charCodeAt(0));
-console.log(str.concat(' I am a student in cywda'));
-console.log(str.startsWith('I am'));
-console.log(str.endsWith('sumit')); // s small hai toh false dega
-console.log(str.indexOf('Sumit'));
-console.log(str.lastIndexOf('m'));
-console.log(str.repeat(3));
-// console.log(str.replace("Sumit","Sahil"))
-console.log(str.replace('m', 'h'));
-console.log(str.replaceAll('m', 'h'));
-console.log(str.includes('Sumit'));
-console.log(str.slice(4,8))
-console.log(str.trim())
-console.log(str.split(""))
+// // methods on string
+// console.log(str.toUpperCase());
+// console.log(str.toLowerCase());
+// console.log(str.at(7));
+// console.log(str.charAt(7));
+// console.log(str.charCodeAt(0));
+// console.log(str.concat(' I am a student in cywda'));
+// console.log(str.startsWith('I am'));
+// console.log(str.endsWith('sumit')); // s small hai toh false dega
+// console.log(str.indexOf('Sumit'));
+// console.log(str.lastIndexOf('m'));
+// console.log(str.repeat(3));
+// // console.log(str.replace("Sumit","Sahil"))
+// console.log(str.replace('m', 'h'));
+// console.log(str.replaceAll('m', 'h'));
+// console.log(str.includes('Sumit'));
+// console.log(str.slice(4,8))
+// console.log(str.trim())
+// console.log(str.split(""))
+
+// Maths in JS
+// console.log(Math.PI)
+
+// console.log(Math.max(1,2,3,4,5,6,7,8))
+// console.log(Math.min(1,2,3,4,5,5))
+
+// power of a number
+// console.log(Math.pow(4,4))
+// console.log(Math.sqrt(15))
+
+// Rounding off a number
+// console.log(Math.round(10.51))
+// console.log(Math.floor(10.1));
+// console.log(Math.ceil(10.0001))
+
+//Random number
+// console.log(Math.random())
+
+//Number in range 10-20
+// console.log(Math.floor(Math.random()*11)+10)
+// console.log(Math.ceil(Math.random()*11)+9)
+// console.log(Math.round(Math.random()*10)+10)
