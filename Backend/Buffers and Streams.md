@@ -17,7 +17,7 @@ Buffers are used to handle **binary data** — raw bytes — such as images, fil
 Creates a buffer from a string, array, or another buffer. This is the **recommended** way to create a buffer.
 
 ```js
-const buffer = Buffer.from("Hello World");
+const buffer = Buffer.from('Hello World');
 ```
 
 ### **b) `Buffer.alloc()`**
@@ -38,22 +38,22 @@ const buffer3 = Buffer.allocUnsafe(10); // uninitialized memory
 console.log(buffer3); // <Buffer ...random bytes...>
 ```
 
-| Method            | Initialized?       | Speed   | Use when                          |
-| ----------------- | ------------------ | ------- | --------------------------------- |
-| `Buffer.alloc()`  | Yes — filled with 0| Slower  | You need a clean, predictable buffer |
-| `Buffer.allocUnsafe()` | No — may contain old data | Faster | You will overwrite every byte |
+| Method                 | Initialized?              | Speed  | Use when                             |
+| ---------------------- | ------------------------- | ------ | ------------------------------------ |
+| `Buffer.alloc()`       | Yes — filled with 0       | Slower | You need a clean, predictable buffer |
+| `Buffer.allocUnsafe()` | No — may contain old data | Faster | You will overwrite every byte        |
 
 ---
 
 ## **3. Reading & Inspecting Buffers**
 
 ```js
-const buffer = Buffer.from("Hello World");
+const buffer = Buffer.from('Hello World');
 
-console.log(buffer);            // <Buffer 48 65 6c 6c 6f ...>
+console.log(buffer); // <Buffer 48 65 6c 6c 6f ...>
 console.log(buffer.toString()); // "Hello World"
-console.log(buffer.length);     // 11 (number of bytes)
-console.log(buffer[0]);         // 72 (decimal value of byte 'H')
+console.log(buffer.length); // 11 (number of bytes)
+console.log(buffer[0]); // 72 (decimal value of byte 'H')
 ```
 
 - `buffer` printed directly shows the **raw bytes in hexadecimal**.
@@ -79,7 +79,7 @@ Buffers can be modified after creation — changing one byte updates the underly
 ```js
 buffer4[0] = 10;
 console.log(buffer4); // <Buffer 0a 02 03 04 05>
-console.log(buffer4.toString("hex")); // "0a02030405"
+console.log(buffer4.toString('hex')); // "0a02030405"
 ```
 
 > **Important:** Because buffers are mutable views over memory, operations that create multiple buffers may share memory. Always be careful when passing buffers between functions.
@@ -94,36 +94,36 @@ Streams are essential for handling **large files or continuous data** (like vide
 
 ### **Types of Streams**
 
-| Type             | Direction                  | Description                                  |
-| ---------------- | -------------------------- | -------------------------------------------- |
-| **Readable**     | Source → your program      | Data that can be read (e.g., a file, HTTP request body) |
-| **Writable**     | Your program → destination | Data that can be written (e.g., a file, HTTP response)  |
-| **Duplex**       | Both directions            | Data can be both read and written (e.g., TCP sockets)   |
-| **Transform**    | Read → modify → write      | Data is modified while passing through (e.g., compression, encryption) |
+| Type          | Direction                  | Description                                                            |
+| ------------- | -------------------------- | ---------------------------------------------------------------------- |
+| **Readable**  | Source → your program      | Data that can be read (e.g., a file, HTTP request body)                |
+| **Writable**  | Your program → destination | Data that can be written (e.g., a file, HTTP response)                 |
+| **Duplex**    | Both directions            | Data can be both read and written (e.g., TCP sockets)                  |
+| **Transform** | Read → modify → write      | Data is modified while passing through (e.g., compression, encryption) |
 
 ---
 
 ## **6. Readable Stream Example**
 
 ```js
-import fs from "node:fs";
+import fs from 'node:fs';
 
-const stream = fs.createReadStream("large.txt", {
-    encoding: "utf8",
-    highWaterMark: 10
+const stream = fs.createReadStream('large.txt', {
+  encoding: 'utf8',
+  highWaterMark: 10,
 });
 
-stream.on("data", (chunk) => {
-    console.log("Received chunk:");
-    console.log(chunk);
+stream.on('data', (chunk) => {
+  console.log('Received chunk:');
+  console.log(chunk);
 });
 
-stream.on("end", () => {
-    console.log("File reading completed!");
+stream.on('end', () => {
+  console.log('File reading completed!');
 });
 
-stream.on("error", (error) => {
-    console.log("Error:", error.message);
+stream.on('error', (error) => {
+  console.log('Error:', error.message);
 });
 ```
 
@@ -136,25 +136,25 @@ stream.on("error", (error) => {
 - `"end"` event — emitted when there is no more data to read.
 - `"error"` event — emitted if something goes wrong (file missing, permissions, etc.). Always handle it.
 
-> **Chunk size note:** `highWaterMark` is a *hint* — the actual chunk size may be larger, especially for files. It controls buffering, not an exact split size.
+> **Chunk size note:** `highWaterMark` is a _hint_ — the actual chunk size may be larger, especially for files. It controls buffering, not an exact split size.
 
 ---
 
 ## **7. Writable Stream Example**
 
 ```js
-const writeStream = fs.createWriteStream("output.txt");
+const writeStream = fs.createWriteStream('output.txt');
 
-writeStream.write("Hello, \n");
-writeStream.write("World!");
+writeStream.write('Hello, \n');
+writeStream.write('World!');
 writeStream.end();
 
-writeStream.on("finish", () => {
-    console.log("Write operation completed!");
+writeStream.on('finish', () => {
+  console.log('Write operation completed!');
 });
 
-writeStream.on("error", (error) => {
-    console.log("Error:", error.message);
+writeStream.on('error', (error) => {
+  console.log('Error:', error.message);
 });
 ```
 
@@ -183,19 +183,19 @@ readStream.pipe(writeStream);
 `pipeline()` from `node:stream/promises` connects multiple streams, handles errors automatically, and cleans up all streams if any one fails.
 
 ```js
-import fs from "node:fs";
-import { pipeline } from "node:stream/promises";
+import fs from 'node:fs';
+import { pipeline } from 'node:stream/promises';
 
-const readStream = fs.createReadStream("large.txt");
-const writeStream = fs.createWriteStream("copy.txt");
+const readStream = fs.createReadStream('large.txt');
+const writeStream = fs.createWriteStream('copy.txt');
 
 async function copyFile() {
-    try {
-        await pipeline(readStream, writeStream);
-        console.log("File copied successfully!");
-    } catch (error) {
-        console.log("Error:", error.message);
-    }
+  try {
+    await pipeline(readStream, writeStream);
+    console.log('File copied successfully!');
+  } catch (error) {
+    console.log('Error:', error.message);
+  }
 }
 
 copyFile();
@@ -246,12 +246,13 @@ Node.js streams have a built-in mechanism to apply **backpressure**:
 // Manual backpressure handling (what pipe() does for you):
 const canContinue = writableStream.write(chunk);
 if (!canContinue) {
-    readableStream.pause();
-    writableStream.once("drain", () => readableStream.resume());
+  readableStream.pause();
+  writableStream.once('drain', () => readableStream.resume());
 }
 ```
 
 > **Key Takeaways:**
+>
 > - Streams process data in **chunks**, not all at once — memory stays bounded.
 > - `highWaterMark` controls the buffer threshold.
 > - Backpressure prevents memory from filling up when producer and consumer speeds differ.
