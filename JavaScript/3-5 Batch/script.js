@@ -93,3 +93,83 @@
 // console.log(Math.round(Math.random()*5)+10)
 
 //17-23
+
+
+// Conditional statements
+// if - else
+// if(condition) {//statement}
+//else -> jab if nhi chalta
+
+// truthy value and falsy value
+// falsy -> 0, "", false, null , undefined , NaN
+// let age = 15
+// if(age>17){
+//   console.log("You are an adult")
+// }else{
+//   console.log("You are not an adult")
+// }
+// console.log("Hello")
+
+// nested if-else
+// if(1>2){
+//   if(1>2){
+//     console.log("Hello")
+//   }else{
+//     console.log("Not hello")
+//   }
+// }else{
+//   console.log("a>b")
+// }
+
+// let grade = 15;
+// if(grade > 90){
+//   console.log("A+ Grade")
+// }else if(grade > 60){
+//   console.log("B Grade")
+// }else if(grade > 40){
+//   console.log("A Grade")
+// }else{
+//   console.log("Fail")
+// }
+
+// let a = parseInt(prompt("Enter a number:"))
+// console.log(a)
+let userChoice = prompt("Enter your choice: (rock, paper, scissors)");
+
+let computerChoice = Math.floor(Math.random() * 3);
+if(computerChoice === 0){
+    computerChoice = "Rock"
+}else if(computerChoice === 1){
+    computerChoice = "Paper"
+}else{
+    computerChoice = "Scissors"
+}
+
+
+if(userChoice == "Rock" || userChoice == "rock" || userChoice =="ROCK"){
+  if(computerChoice == "Rock"){
+    console.log("Draw")
+  }else if(computerChoice == "Scissors"){
+    console.log("You win")
+  }else{
+    console.log("You Loose")
+  }
+}else if(userChoice == "Paper" || userChoice == "paper" || userChoice == "PAPER"){
+  if(computerChoice == "Paper"){
+    console.log(Draw)
+  }else if(computerChoice == "Rock"){
+    console.log("You win")
+  }else{
+    console.log("You loose")
+  }
+}else if(userChoice == "Scissors" || userChoice == "scissors" || userChoice == "SCISSORS"){
+    if(computerChoice == "Scissors"){
+      console.log("Draw")
+    }else if( computerChoice == "Paper"){
+      console.log("You win")
+    }else{
+      console.log("You loose")
+    }
+}else{
+  alert("Invalid choice")
+}
